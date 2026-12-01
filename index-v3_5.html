@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leersports Labs | Supplement Ingredient Filter</title>
+<meta name="description" content="Compare pre-workout, protein and creatine by the actual label dose. No login. Independent, affiliate-supported.">
+<meta name="theme-color" content="#09090b">
+<style>
+/* Pure CSS, no external scripts, fonts or stylesheets. */
+:root{
+  --bg:#09090b; --panel:#111114; --panel2:#18181b; --line:#27272a; --line2:#3f3f46;
+  --tx:#f4f4f5; --tx2:#a1a1aa; --tx3:#71717a;
+  --em:#10b981; --em2:#34d399; --red:#ef4444; --amber:#f5b84a;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header + segmented tabs */
+.top{position:sticky;top:0;z-index:30;background:rgba(9,9,11,.84);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{padding-top:10px;padding-bottom:10px}
+.brandrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.logo{margin:0;font-size:15px;font-weight:800;letter-spacing:.16em}
+.logo span{color:var(--em)}
+.sub{font-size:12px;color:var(--tx3)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:9px;padding:3px;background:var(--panel2);border-radius:11px}
+.tab{height:38px;border:0;border-radius:8px;background:transparent;color:var(--tx2);font-size:14.5px;font-weight:650;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--em);color:#04130d;font-weight:800}
+
+/* filters */
+.filters{display:grid;gap:6px;margin-top:10px;grid-template-columns:1fr}
+.sel{position:relative;height:54px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.sel label{position:absolute;left:14px;top:8px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--tx3);pointer-events:none}
+.sel select{position:absolute;inset:0;width:100%;height:100%;padding:20px 34px 0 14px;background:transparent;border:0;border-radius:12px;font-size:16px;font-weight:600;appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis}
+.sel select option{background:#18181b;color:#f4f4f5}
+.sel::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--em);border-bottom:2px solid var(--em);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+@media(max-width:559px){.filters.many{grid-template-columns:1fr 1fr}.filters.many .sel label{left:10px;font-size:9.5px;letter-spacing:.05em}.filters.many .sel select{padding-left:10px;font-size:15px}}
+@media(min-width:560px){.filters{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}}
+
+/* featured partner slot (1 line) */
+.partner{display:flex;align-items:center;gap:9px;height:46px;margin-top:10px;padding:0 12px;border:1px solid rgba(16,185,129,.38);border-radius:10px;background:linear-gradient(90deg,rgba(16,185,129,.16),rgba(16,185,129,.04));color:var(--tx);text-decoration:none;font-size:14px}
+.partner .tag{flex:none;padding:3px 7px;border-radius:4px;background:var(--em);color:#04130d;font-size:10.5px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.partner .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.partner .go{flex:none;color:var(--em2);font-weight:800}
+
+.status{margin:12px 2px 8px;font-size:13px;color:var(--tx3)}
+
+/* product card (large photo, readable type) */
+.card{--thumb:84px;position:relative;display:grid;grid-template-columns:var(--thumb) minmax(0,1fr) auto;column-gap:10px;align-items:center;margin-bottom:10px;padding:12px 10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media(min-width:560px){.card{--thumb:112px;column-gap:16px;padding:14px 16px 16px}}
+.card.sp{border-color:rgba(16,185,129,.5)}
+.thumbbtn{position:relative;display:block;width:var(--thumb);height:var(--thumb);padding:0;border:0;border-radius:16px;background:var(--panel2);overflow:hidden;cursor:zoom-in}
+.thumb{display:block;width:100%;height:100%;object-fit:cover}
+.thumbbtn::after{content:"";position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='5' cy='5' r='3.5'/%3E%3Cpath d='M8 8l3 3'/%3E%3C/svg%3E") center/12px no-repeat}
+.mid{min-width:0;cursor:pointer;border-radius:8px}
+.bl{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tx3)}
+.bl .brand{overflow:hidden;text-overflow:ellipsis}
+.badge{flex:none;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.1em}
+.badge.p{background:rgba(16,185,129,.18);color:var(--em2)}
+.name{margin:2px 0 6px;font-size:16px;line-height:1.25;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pills{display:flex;flex-wrap:wrap;gap:4px}
+.pill{padding:3px 6px;border:1px solid var(--line);border-radius:7px;background:#1c1c20;color:var(--tx2);font-size:12px;font-weight:650;line-height:1.35;white-space:nowrap}
+.pill.hot{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.13);color:var(--em2)}
+.buy{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.price{font-size:19px;line-height:1;font-weight:800}
+.price small{font-size:11px;font-weight:600;color:var(--tx3)}
+.srvs{font-size:12px;font-weight:700;color:var(--tx2);margin-top:-2px;white-space:nowrap}
+.srvs.srvs-main{font-size:16px;font-weight:800;color:var(--tx);margin-top:0}
+@media(min-width:600px){.srvs.srvs-main{font-size:18px}}
+.srvs.na{color:var(--tx3);font-weight:600}
+.price.na{font-size:12.5px;font-weight:600;color:var(--tx3)}
+.acts{display:flex;flex-direction:column;gap:6px}
+.deal{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 13px;border-radius:10px;background:var(--em);color:#04130d;font-size:12.5px;font-weight:800;letter-spacing:.03em;text-decoration:none;white-space:nowrap}
+@media(min-width:600px){.deal{height:38px;padding:0 15px;font-size:13px}.name{font-size:18px}.pill{font-size:12.5px}.price{font-size:22px}}
+.more{display:none;grid-column:1/-1;margin-top:11px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:var(--tx2)}
+.card.open .more{display:block}
+.more b{color:var(--tx);font-weight:650}
+
+/* photo lightbox: big photo + extra photos underneath */
+.lb{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;align-items:center;padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:#060607}
+.lb.open{display:flex}
+.lb-x{flex:none;align-self:flex-end;width:44px;height:44px;border:0;border-radius:50%;background:#18181b;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.lb-main{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:8px 0;container-type:size}
+.lb-main img{width:100%;max-width:720px;aspect-ratio:1/1;object-fit:contain;border-radius:18px;background:#18181b;cursor:pointer}
+@supports (width:1cqmin){.lb-main img{width:min(100cqw,100cqh,720px)}}
+.lb-cap{flex:none;margin:6px 0 12px;font-size:14px;font-weight:650;color:#e4e4e7;text-align:center}
+.lb-thumbs{flex:none;display:flex;gap:10px;max-width:100%;padding:3px;overflow-x:auto}
+.lb-th{flex:none;width:76px;height:76px;padding:0;border:2px solid var(--line2);border-radius:13px;background:#18181b;overflow:hidden;cursor:pointer}
+.lb-th[aria-current="true"]{border-color:var(--em)}
+.lb-th img{display:block;width:100%;height:100%;object-fit:cover}
+
+.empty .hint{margin-top:5px;font-size:13px;color:var(--tx3)}
+.empty{padding:28px 16px;border:1px solid var(--line);border-radius:14px;text-align:center}
+.empty p{margin:0}
+.empty .btn2{height:44px;margin-top:12px;padding:0 16px;border:1px solid var(--em);border-radius:10px;background:transparent;color:var(--em);font-weight:700;cursor:pointer}
+
+/* bottom CTAs (both always visible) */
+.cta-stack{display:grid;gap:12px;margin-top:18px}
+.cta{padding:20px;border-radius:18px;border:1.5px solid var(--em);background:linear-gradient(180deg,rgba(16,185,129,.12),#0c0c0f)}
+.cta.hot{border-color:var(--red);background:linear-gradient(180deg,rgba(239,68,68,.16),#0c0c0f)}
+.cta h2{margin:0;font-size:20px;line-height:1.25;font-weight:800}
+.cta p{margin:9px 0 0;font-size:14.5px;color:#d4d4d8}
+.cta .btn{display:flex;align-items:center;justify-content:center;height:52px;margin-top:15px;border-radius:12px;background:var(--em);color:#04130d;font-size:14.5px;font-weight:800;letter-spacing:.03em;text-decoration:none}
+.cta-shots{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px}
+.cta-shot{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;width:68px;padding:0;border:0;background:transparent;cursor:pointer;text-align:center}
+.cta-shot img{display:block;width:68px;height:68px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);background:var(--panel2)}
+.cta-shot span{font-size:10.5px;line-height:1.2;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cta.hot .btn{background:var(--red);color:#fff}
+
+/* footer */
+.foot{margin-top:28px;padding:26px 0 34px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.65;color:var(--tx3)}
+.foot p{margin:0 0 10px}
+.foot strong{color:var(--tx2)}
+
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <h1 class="logo">LEERSPORTS <span>LABS</span></h1>
+      <span class="sub">Independent &middot; no login</span>
+    </div>
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Category"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="filters" class="filters" aria-label="Ingredient filters"></section>
+  <div id="partner"></div>
+  <p id="status" class="status" aria-live="polite"></p>
+  <section id="results" aria-label="Matching products"></section>
+  <section id="cta" class="cta-stack" aria-label="Offers and coaching"></section>
+
+  <footer class="foot">
+    <p><strong>Affiliate disclosure.</strong> Leersports Labs participates in affiliate programs, including Muscle &amp; Strength. If you buy through a product link, we may earn a commission at no extra cost to you. Items marked PARTNER, and the featured partner banner, are paid placements and are always shown first. Commissions and partnerships do not change the dosage numbers shown.</p>
+    <p><strong>Trademarks and labels.</strong> All product names, brands and logos are trademarks of their respective owners, and Leersports Labs is not affiliated with or endorsed by them. Product images are illustrations. Formulas change often. Dosages, prices and serving sizes are shown for comparison only and may be out of date. Always read the current product label before you buy or use a product. Prices are per serving, approximate, and set by the retailer.</p>
+    <p><strong>Not medical advice.</strong> This site is for education. It is not medical advice and does not diagnose, treat or prevent any condition. Talk to a doctor before using stimulants or supplements, especially if you are pregnant, under 18, have a heart condition or high blood pressure, or take medication.</p>
+    <p>&copy; <span id="yr"></span> Leersports Labs. Independent, no login, no tracking pixels.</p>
+  </footer>
+</main>
+
+<!-- photo lightbox -->
+<div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="Product photos">
+  <button type="button" id="lbClose" class="lb-x" aria-label="Close photos">&#10005;</button>
+  <div class="lb-main"><img id="lbImg" alt=""></div>
+  <p id="lbCap" class="lb-cap"></p>
+  <div id="lbThumbs" class="lb-thumbs"></div>
+</div>
+
+<script>
+/* ======================================================================
+   CONFIG: paste your links here. Nothing else needs editing.
+   ====================================================================== */
+
+// 1) GOOGLE SHEETS: File > Share > Publish to web > pick the sheet tab > "Comma-separated values (.csv)" > Publish.
+//    Paste the URL between the quotes. Leave "" to use the built-in product list below.
+const GOOGLE_SHEET_CSV_URL ="https://docs.google.com/spreadsheets/d/e/2PACX-1vSFfCQgOzc30_sOrTxF9kdW5W_RYAT2rVuAtBpwr7g5I1S83jA3Q7thyZGSYx3UHtZD33R-lGoWCQLk/pub?gid=449664101&single=true&output=csv";
+
+// 2) CALL-TO-ACTION LINKS
+const COACHING_URL = "https://leersports.com";        // free 15-sec form check page
+const CHECKOUT_URL = "https://leersports.com";        // $30 leggings checkout link
+
+// 2b) LEGGINGS GALLERY PHOTOS (put files in the same folder as index.html when deploying)
+const LEGGINGS_PHOTOS = [
+  { src: "./leggings-front.jpg", label: "Front fit" },
+  { src: "./leggings-back.jpg", label: "Back / squat-proof" },
+  { src: "./leggings-side.jpg", label: "Side fit" },
+  { src: "./leggings-detail.jpg", label: "Product detail" }
+];
+
+// 3) FEATURED PARTNER BANNER (1 line, under the filters). Set enabled:true once you have a live partner deal.
+const FEATURED_PARTNER = { enabled: false, tag: "PARTNER", text: "", url: "#affiliate-link" };
+
+// 4) LISTING RULE. Set true during initial launch if you want all rows shown while verifying labels.
+const SHOW_UNVERIFIED = true;
+
+/* ======================================================================
+   FALLBACK PRODUCT DATA (used when the Sheet URL is empty or unreachable)
+   ====================================================================== */
+const FALLBACK_PRODUCTS = [
+  // ---------- PRE-WORKOUT ----------
+  { id:"tl-bulk", category:"pre", name:"BULK Pre-Workout", brand:"Transparent Labs", serving:"1 scoop (20.9 g)", servings_per_container:30,
+    price_per_serving:1.56, citrulline_mg:8000, citrulline_form:"Citrulline Malate 2:1", caffeine_mg:325, beta_alanine_g:4.0,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
+  { id:"c4-original", category:"pre", name:"C4 Original", brand:"Cellucor", serving:"1 scoop (~6 g)", servings_per_container:30,
+    price_per_serving:1.00, citrulline_mg:1000, citrulline_form:"Citrulline Malate 2:1", caffeine_mg:150, beta_alanine_g:1.6,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
+  { id:"legion-pulse-sf", category:"pre", name:"Pulse Stim-Free", brand:"Legion", serving:"22 g", servings_per_container:20,
+    price_per_serving:null, citrulline_mg:8000, citrulline_form:"Citrulline Malate 2:1", caffeine_mg:0, beta_alanine_g:3.6,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
+  { id:"rc-yeah-buddy", category:"pre", name:"Yeah Buddy", brand:"Ronnie Coleman", serving:"1 scoop (9 g)", servings_per_container:30,
+    price_per_serving:1.15, citrulline_mg:4000, citrulline_form:"Citrulline Malate 2:1", caffeine_mg:420, beta_alanine_g:2.0,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
+  { id:"huge-pump-serum", category:"pre", name:"Pump Serum (Non-Stim)", brand:"Huge Supplements", serving:"14.95 g", servings_per_container:null,
+    price_per_serving:2.20, citrulline_mg:null, citrulline_form:"", caffeine_mg:0, beta_alanine_g:0,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:false, note:"" },
+  { id:"ghost-legend", category:"pre", name:"Legend", brand:"Ghost", serving:"1 scoop (22 g)", servings_per_container:30,
+    price_per_serving:null, citrulline_mg:6000, citrulline_form:"L-Citrulline", caffeine_mg:300, beta_alanine_g:3.2,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:false, note:"" },
+  { id:"gorilla-mode", category:"pre", name:"Mode", brand:"Gorilla Mind", serving:"1 scoop", servings_per_container:null,
+    price_per_serving:null, citrulline_mg:8000, citrulline_form:"L-Citrulline", caffeine_mg:350, beta_alanine_g:null,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:false, note:"" },
+
+  // ---------- PROTEIN ----------
+  { id:"on-gold", category:"protein", name:"Gold Standard 100% Whey", brand:"Optimum Nutrition", serving:"1 scoop (32 g)", servings_per_container:28,
+    price_per_serving:null, protein_g:24, protein_type:"blend", bcaa_g:5.5,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
+  { id:"dymatize-iso100", category:"protein", name:"ISO100 Hydrolyzed", brand:"Dymatize", serving:"1 scoop (30-32 g)", servings_per_container:30,
+    price_per_serving:null, protein_g:25, protein_type:"wpi", bcaa_g:5.5,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
+  { id:"isopure-zero", category:"protein", name:"Zero Carb Whey Isolate", brand:"Isopure", serving:"1 scoop", servings_per_container:null,
+    price_per_serving:null, protein_g:25, protein_type:"wpi", bcaa_g:null,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:false, note:"" },
+  { id:"tl-isolate", category:"protein", name:"Grass-Fed Whey Isolate", brand:"Transparent Labs", serving:"1 scoop", servings_per_container:null,
+    price_per_serving:null, protein_g:28, protein_type:"wpi", bcaa_g:null,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:false, note:"" },
+  { id:"gol-sport", category:"protein", name:"Organic Vegan Sport", brand:"Garden of Life", serving:"2 scoops (42 g)", servings_per_container:null,
+    price_per_serving:1.99, protein_g:30, scoops_per_serving:2, protein_type:"plant", bcaa_g:5.0,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
+  { id:"vega-sport", category:"protein", name:"Sport Premium Protein", brand:"Vega", serving:"1 scoop", servings_per_container:null,
+    price_per_serving:2.33, protein_g:30, protein_type:"plant", bcaa_g:5.0,
+    sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
+
+  // ---------- CREATINE ----------
+  { id:"on-gummies", category:"creatine", name:"Creatine Monohydrate Gummies", brand:"Optimum Nutrition", serving:"3 gummies", servings_per_container:35,
+    price_per_serving:1.14, creatine_g:5, form:"gummies",
+    sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
+  { id:"tl-creatine-hmb", category:"creatine", name:"Creatine HMB", brand:"Transparent Labs", serving:"1 serving", servings_per_container:null,
+    price_per_serving:null, creatine_g:5, form:"powder",
+    sponsored:false, affiliate_url:"#affiliate-link", verified:false, note:"" },
+  { id:"on-micronized", category:"creatine", name:"Micronized Creatine Powder", brand:"Optimum Nutrition", serving:"1 scoop (5 g)", servings_per_container:null,
+    price_per_serving:null, creatine_g:5, form:"powder",
+    sponsored:false, affiliate_url:"#affiliate-link", verified:false, note:"" }
+];
+
+/* ======================================================================
+   ENGINE
+   ====================================================================== */
+const CATS = [
+  { id:"pre", label:"Pre-Workout" },
+  { id:"protein", label:"Protein" },
+  { id:"creatine", label:"Creatine" }
+];
+
+const FILTERS = {
+  pre: [
+    { key:"caf", label:"Caffeine per Scoop", dynamic:"caf" },
+    { key:"cit", label:"L-Citrulline per Scoop", opts:[["any","Any"],["clinical","6,000mg+ (Clinical)"],["max","8,000mg+ (Max)"]] },
+    { key:"ba",  label:"Beta-Alanine per Scoop", opts:[["any","Any"],["zero","0g (Zero Itch)"],["clinical","3.2g+ (Clinical Endurance)"]] }
+  ],
+  protein: [
+    { key:"pro", label:"Protein per Scoop", opts:[["any","Any"],["20","20g+"],["25","25g+"],["30","30g+"]] },
+    { key:"bcaa", label:"BCAA", opts:[["any","Any"],["included","Included"]] },
+    { key:"ptype", label:"Protein Type", opts:[["any","Any"],["wpi","Whey Isolate"],["blend","Whey Blend"],["plant","Plant"]] }
+  ],
+  creatine: [
+    { key:"form", label:"Form", opts:[["any","Any"],["powder","Creatine Monohydrate Powder"],["gummies","Creatine Monohydrate Gummies"]] },
+    { key:"dose", label:"Creatine per Serving", opts:[["any","Any"],["full","5g+"]] }
+  ]
+};
+
+const num = (v) => (v === null || v === undefined || v === "" || isNaN(Number(v))) ? null : Number(v);
+
+function lCitrulline(p) {
+  const mg = num(p.citrulline_mg);
+  if (mg === null) return null;
+  return /malate/i.test(p.citrulline_form || "") ? Math.round(mg * 2 / 3) : mg;
+}
+
+function scoopsOf(p) { const s = num(p.scoops_per_serving); return s !== null && s > 0 ? s : 1; }
+function perScoop(p, grams) {
+  const g = num(grams);
+  return g === null ? null : Math.round((g / scoopsOf(p)) * 100) / 100;
+}
+function citScoop(p) { const c = lCitrulline(p); return c === null ? null : Math.round(c / scoopsOf(p)); }
+
+function isListed(p) {
+  const showAll = typeof SHOW_UNVERIFIED !== "undefined" && SHOW_UNVERIFIED === true;
+  return (showAll || p.verified === true) && p.in_stock !== false;
+}
+
+function matches(p, cat, f) {
+  if (!isListed(p)) return false;
+  if (p.category !== cat) return false;
+  const v = (k) => (f && f[k]) || "any";
+  if (cat === "pre") {
+    const cit = citScoop(p), caf = perScoop(p, p.caffeine_mg), ba = perScoop(p, p.beta_alanine_g);
+    if (v("cit") === "clinical" && !(cit !== null && cit >= 6000)) return false;
+    if (v("cit") === "max" && !(cit !== null && cit >= 8000)) return false;
+    if (v("caf") !== "any" && caf !== Number(v("caf"))) return false;
+    if (v("ba") === "zero" && ba !== 0) return false;
+    if (v("ba") === "clinical" && !(ba !== null && ba >= 3.2)) return false;
+  } else if (cat === "protein") {
+    const pro = perScoop(p, p.protein_g), bcaa = num(p.bcaa_g);
+    if (v("pro") !== "any" && !(pro !== null && pro >= Number(v("pro")))) return false;
+    if (v("bcaa") === "included" && !(bcaa !== null && bcaa > 0)) return false;
+    if (v("ptype") !== "any" && p.protein_type !== v("ptype")) return false;
+  } else if (cat === "creatine") {
+    if (v("form") !== "any" && p.form !== v("form")) return false;
+    if (v("dose") === "full" && !(num(p.creatine_g) !== null && num(p.creatine_g) >= 5)) return false;
+  }
+  return true;
+}
+
+function sortProducts(list) {
+  return list.slice().sort((a, b) =>
+    (b.sponsored ? 1 : 0) - (a.sponsored ? 1 : 0) ||
+    (b.verified ? 1 : 0) - (a.verified ? 1 : 0) ||
+    (num(a.price_per_serving) ?? Infinity) - (num(b.price_per_serving) ?? Infinity) ||
+    String(a.name).localeCompare(String(b.name)));
+}
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  text = String(text).replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter((r) => r.some((c) => c.trim() !== ""));
+}
+
+function normalizeRow(o) {
+  const bool = (v) => /^(true|1|yes|y)$/i.test(String(v || "").trim());
+  const urls = (v) => (Array.isArray(v) ? v : String(v || "").split("|")).map((s) => String(s).trim()).filter((s) => /^https?:\/\//i.test(s));
+  const catRaw = String(o.category || "").toLowerCase();
+  const category = catRaw.startsWith("pre") ? "pre" : catRaw.startsWith("prot") ? "protein" : catRaw.startsWith("cre") ? "creatine" : "";
+  return {
+    id: o.id || (o.brand + "-" + o.name).toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    category, name: o.name || "", brand: o.brand || "", serving: o.serving || "",
+    servings_per_container: num(o.servings_per_container), price_per_serving: num(o.price_per_serving),
+    citrulline_mg: num(o.citrulline_mg), citrulline_form: o.citrulline_form || "", caffeine_mg: num(o.caffeine_mg),
+    beta_alanine_g: num(o.beta_alanine_g), protein_g: num(o.protein_g), scoops_per_serving: num(o.scoops_per_serving),
+    bcaa_g: num(o.bcaa_g), protein_type: String(o.protein_type || "").toLowerCase(),
+    creatine_g: num(o.creatine_g), form: String(o.form || "").toLowerCase(),
+    sponsored: bool(o.sponsored), affiliate_url: (o.affiliate_url || "").trim() || "#affiliate-link",
+    verified: o.verified === undefined || o.verified === "" ? false : bool(o.verified), note: o.note || "",
+    image_url: /^https?:\/\//i.test(String(o.image_url || "").trim()) ? String(o.image_url).trim() : "",
+    images: urls(o.images),
+    in_stock: o.in_stock === undefined || String(o.in_stock).trim() === "" ? true : bool(o.in_stock)
+  };
+}
+
+function csvToProducts(text) {
+  const rows = parseCSV(text);
+  if (rows.length < 2) return [];
+  const head = rows[0].map((h) => h.trim().toLowerCase());
+  return rows.slice(1).map((r) => { const o = {}; head.forEach((h, i) => (o[h] = (r[i] || "").trim())); return normalizeRow(o); })
+    .filter((p) => p.name && p.category);
+}
+
+/* ======================================================================
+   UI
+   ====================================================================== */
+if (typeof document !== "undefined") {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => (/^(https?:\/\/|#)/i.test(u || "") ? u : "#affiliate-link");
+  const nf = new Intl.NumberFormat("en-US");
+
+  let products = FALLBACK_PRODUCTS.map(normalizeRow);
+  const state = { cat: "pre", f: { pre: {}, protein: {}, creatine: {} }, open: {} };
+
+  const BRAND_COLORS = {
+    "transparent labs": "#38bdf8", "cellucor": "#ef4444", "legion": "#3b82f6", "ronnie coleman": "#2563eb",
+    "huge supplements": "#f97316", "ghost": "#d4d4d8", "gorilla mind": "#facc15", "optimum nutrition": "#dc2626",
+    "dymatize": "#2563eb", "isopure": "#14b8a6", "garden of life": "#16a34a", "vega": "#84cc16"
+  };
+  function brandColor(brand) {
+    const k = String(brand || "").toLowerCase();
+    if (BRAND_COLORS[k]) return BRAND_COLORS[k];
+    let h = 0; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 360;
+    return "hsl(" + h + ",70%,55%)";
+  }
+  function tubSvg(p) {
+    const c = brandColor(p.brand);
+    const ini = (String(p.brand || "?").replace(/[^A-Za-z]/g, "").slice(0, 2) || "?").toUpperCase();
+    const dark = /^#(d4d4d8|facc15)$/i.test(c) ? "#111" : "#fff";
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#18181b"/>' +
+      '<rect x="16" y="9" width="32" height="10" rx="3" fill="' + c + '"/><rect x="15" y="17" width="34" height="3" fill="#000" opacity=".35"/>' +
+      '<rect x="13" y="19" width="38" height="38" rx="6" fill="#27272a"/><rect x="13" y="30" width="38" height="17" fill="' + c + '"/>' +
+      '<text x="32" y="42.5" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="800" fill="' + dark + '">' + ini + '</text>' +
+      '<rect x="18" y="22" width="3" height="31" rx="1.5" fill="#fff" opacity=".07"/></svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  function factsSvg(p) {
+    const cit = lCitrulline(p), dash = "—";
+    const rows = [["Serving size", p.serving || dash], ["Servings per container", p.servings_per_container || dash]];
+    if (p.category === "pre") {
+      rows.push(["L-Citrulline", cit === null ? dash : nf.format(cit) + "mg"]);
+      rows.push(["Caffeine", num(p.caffeine_mg) === null ? dash : p.caffeine_mg + "mg"]);
+      rows.push(["Beta-Alanine", num(p.beta_alanine_g) === null ? dash : p.beta_alanine_g + "g"]);
+    } else if (p.category === "protein") {
+      rows.push(["Protein", num(p.protein_g) === null ? dash : p.protein_g + "g"]);
+      rows.push(["BCAA", num(p.bcaa_g) === null ? dash : p.bcaa_g + "g"]);
+      rows.push(["Protein Type", { wpi: "Whey Isolate", blend: "Whey Blend", plant: "Plant" }[p.protein_type] || dash]);
+    } else {
+      rows.push(["Creatine", num(p.creatine_g) === null ? dash : p.creatine_g + "g"]);
+      rows.push(["Form", p.form === "gummies" ? "Gummies" : "Powder"]);
+    }
+    let y = 96, body = "";
+    rows.forEach((r) => {
+      body += '<text x="26" y="' + y + '" font-size="17" fill="#111">' + esc(r[0]) + '</text><text x="374" y="' + y + '" font-size="17" font-weight="700" text-anchor="end" fill="#111">' + esc(r[1]) + '</text>' +
+        '<line x1="26" x2="374" y1="' + (y + 11) + '" y2="' + (y + 11) + '" stroke="#bbb" stroke-width="1"/>';
+      y += 36;
+    });
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" font-family="Helvetica,Arial,sans-serif"><rect width="400" height="400" rx="20" fill="#fff"/>' +
+      '<text x="26" y="52" font-size="26" font-weight="800" fill="#000">Supplement Facts</text><rect x="26" y="62" width="348" height="6" fill="#000"/>' + body +
+      '<text x="26" y="378" font-size="11" fill="#666">Illustration built from the data on this page. Check the product label.</text></svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+  function galleryFor(p) {
+    const fb = tubSvg(p);
+    const real = [p.image_url].concat(p.images || []).filter((u, i, a) => u && a.indexOf(u) === i);
+    if (real.length) return real.map((src, i) => ({ src, fb, label: i === 0 ? "Photo" : "Photo " + (i + 1) }));
+    return [{ src: fb, fb, label: "Front (illustration)" }, { src: factsSvg(p), fb, label: "Label data as entered (illustration)" }];
+  }
+
+  async function loadSheet() {
+    if (!GOOGLE_SHEET_CSV_URL) return;
+    try { const c = JSON.parse(localStorage.getItem("ll_products") || "null"); if (c && c.length) { products = c; render(); } } catch (e) {}
+    try {
+      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 6000);
+      const res = await fetch(GOOGLE_SHEET_CSV_URL, { signal: ctrl.signal, cache: "no-store" }); clearTimeout(t);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const list = csvToProducts(await res.text());
+      if (list.length) { products = list; try { localStorage.setItem("ll_products", JSON.stringify(list)); } catch (e) {} render(); }
+    } catch (e) { console.warn("Sheet load failed, using fallback/cache:", e); }
+  }
+
+  function getDynamicCafOpts() {
+    const set = new Set();
+    products.filter((p) => isListed(p) && p.category === "pre").forEach((p) => {
+      const c = perScoop(p, p.caffeine_mg);
+      if (c !== null) set.add(c);
+    });
+    const sorted = Array.from(set).sort((a, b) => a - b);
+    return [["any", "Any"]].concat(sorted.map((mg) => [String(mg), mg === 0 ? "Caffeine 0mg" : "Caffeine " + mg + "mg"]));
+  }
+
+  function getDynamicBcaaOpts() {
+    const hasAnyBcaa = products.some((p) => isListed(p) && p.category === "protein" && num(p.bcaa_g) !== null && num(p.bcaa_g) > 0);
+    return hasAnyBcaa ? [["any", "Any"], ["included", "Included"]] : [["any", "Any"]];
+  }
+
+  function renderTabs() {
+    $("tabs").innerHTML = CATS.map((c) =>
+      `<button class="tab" role="tab" aria-selected="${c.id === state.cat}" data-cat="${c.id}">${c.label}</button>`).join("");
+  }
+
+  function renderFilters() {
+    const fl = FILTERS[state.cat];
+    $("filters").style.setProperty("--n", Math.min(fl.length, 3));
+    $("filters").classList.toggle("many", fl.length > 3);
+    $("filters").innerHTML = fl.map((f) => {
+      const opts = f.dynamic === "caf" ? getDynamicCafOpts() : f.key === "bcaa" ? getDynamicBcaaOpts() : f.opts;
+      const validValues = new Set(opts.map(([v]) => v));
+      const cur = validValues.has(state.f[state.cat][f.key]) ? state.f[state.cat][f.key] : "any";
+      state.f[state.cat][f.key] = cur;
+      return `<div class="sel"><label for="f-${f.key}">${esc(f.label)}</label>
+        <select id="f-${f.key}" data-key="${f.key}">${opts.map(([v, l]) => `<option value="${v}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></div>`;
+    }).join("");
+  }
+
+  function renderPartner() {
+    const fp = FEATURED_PARTNER;
+    $("partner").innerHTML = fp && fp.enabled && fp.text
+      ? `<a class="partner" href="${esc(safeUrl(fp.url))}" target="_blank" rel="sponsored noopener noreferrer"><span class="tag">${esc(fp.tag)}</span><span class="txt">${esc(fp.text)}</span><span class="go">&rarr;</span></a>` : "";
+  }
+
+  const pill = (t, hot) => `<span class="pill${hot ? " hot" : ""}">${esc(t)}</span>`;
+  function pillsFor(p) {
+    const o = [];
+    if (p.category === "pre") {
+      const cit = citScoop(p), caf = perScoop(p, p.caffeine_mg), ba = perScoop(p, p.beta_alanine_g);
+      o.push(pill(caf === null ? "Caffeine ?" : caf === 0 ? "Caffeine 0mg" : "Caffeine " + caf + "mg", false));
+      o.push(pill(cit === null ? "L-Citrulline ?" : "L-Citrulline " + (cit / 1000).toFixed(1) + "g", cit !== null && cit >= 6000));
+      o.push(pill(ba === null ? "Beta-Alanine ?" : "Beta-Alanine " + ba + "g", ba !== null && ba >= 3.2));
+    } else if (p.category === "protein") {
+      const pr = perScoop(p, p.protein_g), bc = num(p.bcaa_g);
+      o.push(pill(pr === null ? "Protein ?" : "Protein " + pr + "g", pr !== null && pr >= 25));
+      if (bc !== null && bc > 0) {
+        o.push(pill("BCAA Included (" + bc + "g)", true));
+      } else if (bc === 0) {
+        o.push(pill("No BCAA", false));
+      }
+      const pt = { wpi: "Whey Isolate", blend: "Whey Blend", plant: "Plant" }[p.protein_type];
+      if (pt) o.push(pill(pt, false));
+    } else {
+      const cr = num(p.creatine_g);
+      o.push(pill(cr === null ? "Creatine ?" : "Creatine " + cr + "g", cr !== null && cr >= 5));
+      o.push(pill(p.form === "gummies" ? "Gummies" : "Powder", false));
+    }
+    return o.join("");
+  }
+
+  function detailsFor(p) {
+    const r = [];
+    if (p.category === "protein") {
+      const t = { wpi: "Whey Isolate", blend: "Whey Blend", plant: "Plant" }[p.protein_type];
+      if (t) r.push("<b>Protein Type</b> " + t);
+    } else if (p.category === "creatine" && p.form) {
+      r.push("<b>Form</b> " + (p.form === "gummies" ? "Creatine Monohydrate Gummies" : "Creatine Monohydrate Powder"));
+    }
+    return r.join("<br>");
+  }
+
+  function card(p) {
+    const open = !!state.open[p.id];
+    const ph = tubSvg(p), img = p.image_url || ph;
+    return `<article class="card${p.sponsored ? " sp" : ""}${open ? " open" : ""}" data-id="${esc(p.id)}">
+      <button type="button" class="thumbbtn" data-zoom="${esc(p.id)}" aria-label="View photos of ${esc(p.brand + " " + p.name)}"><img class="thumb" src="${esc(img)}" data-fb="${esc(ph)}" alt="" width="112" height="112" loading="lazy" decoding="async"></button>
+      <div class="mid" role="button" tabindex="0" aria-expanded="${open}" aria-label="${esc(p.brand + " " + p.name)}: show details">
+        <div class="bl"><span class="brand">${esc(p.brand)}</span>${p.sponsored ? '<span class="badge p">PARTNER</span>' : ""}</div>
+        <div class="name">${esc(p.name)}</div>
+        <div class="pills">${pillsFor(p)}</div>
+      </div>
+      <div class="buy">
+        ${num(p.servings_per_container) === null ? '<div class="srvs srvs-main na">servings ?</div>' : '<div class="srvs srvs-main">' + num(p.servings_per_container) + " servings</div>"}
+        <div class="acts">
+          <a class="deal" href="${esc(safeUrl(p.affiliate_url))}" target="_blank" rel="sponsored noopener noreferrer">CHECK PRICE &rarr;</a>
+        </div>
+      </div>
+      <div class="more">${detailsFor(p)}</div>
+    </article>`;
+  }
+
+  function renderResults() {
+    const list = sortProducts(products.filter((p) => matches(p, state.cat, state.f[state.cat])));
+    $("status").textContent = list.length ? list.length + " match" + (list.length === 1 ? "" : "es") + " · tap a card for details" : "";
+    $("results").innerHTML = list.length ? list.map(card).join("") :
+      `<div class="empty"><p><strong>No product matches every filter.</strong></p><p class="hint">Try another dose or reset filters.</p><button id="reset" class="btn2">Reset filters</button></div>`;
+  }
+
+  function leggingsSvg(idx) {
+    const labels = ["FRONT", "BACK", "SIDE", "FIT"];
+    const tag = labels[idx % labels.length];
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="12" fill="#18181b"/>' +
+      '<path d="M27 16h26l4 48H43l-3-26-3 26H23z" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>' +
+      '<rect x="27" y="16" width="26" height="8" rx="2" fill="#10b981" opacity=".85"/>' +
+      '<text x="40" y="45" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="800" fill="#f4f4f5">' + tag + '</text></svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  function leggingsGallery() {
+    const list = (Array.isArray(LEGGINGS_PHOTOS) ? LEGGINGS_PHOTOS : []).filter((x) => x && x.src);
+    if (!list.length) {
+      return [0, 1, 2].map((i) => ({ src: leggingsSvg(i), fb: leggingsSvg(i), label: ["Front", "Back", "Side"][i] }));
+    }
+    return list.map((x, i) => {
+      const fb = leggingsSvg(i);
+      return { src: String(x.src).trim(), fb, label: x.label || ("Photo " + (i + 1)) };
+    });
+  }
+
+  function openLeggingsLb(startIndex, opener) {
+    const items = leggingsGallery();
+    if (!items.length) return;
+    lb.p = { brand: "LEERSPORTS", name: "Squat-Proof Compression Leggings" };
+    lb.items = items;
+    lb.i = Math.max(0, Math.min(items.length - 1, Number(startIndex) || 0));
+    lb.opener = opener || null;
+    renderLb();
+    $("lb").classList.add("open");
+    document.body.style.overflow = "hidden";
+    $("lbClose").focus();
+  }
+
+  function renderCta() {
+    const shots = leggingsGallery();
+    const shotsHtml = shots.map((s, idx) =>
+      `<button type="button" class="cta-shot" data-leggings-zoom="${idx}" aria-label="Enlarge ${esc(s.label)} photo"><img src="${esc(s.src)}" data-fb="${esc(s.fb)}" alt="" width="68" height="68" loading="lazy" decoding="async"><span>${esc(s.label)}</span></button>`
+    ).join("");
+    $("cta").innerHTML = `
+      <div class="cta">
+        <h2>LEERSPORTS Unique Design Compression Leggings &mdash; Project 01 (Size M &middot; 300 Units)</h2>
+        <p>Original in-house design in Size M. Limited to 300 pairs with Free USPS Tracked Shipping included.</p>
+        <a class="btn" href="${esc(safeUrl(CHECKOUT_URL))}" target="_blank" rel="noopener noreferrer">CLAIM SIZE M PAIR &mdash; $30 &rarr;</a>
+        <div class="cta-shots" aria-label="Leggings photos">${shotsHtml}</div>
+      </div>
+      <div class="cta hot">
+        <h2>Need form check? Upload your video.</h2>
+        <p>15 seconds in, 1 sticking-point fix out. Free from Leersports.</p>
+        <a class="btn" href="${esc(safeUrl(COACHING_URL))}" target="_blank" rel="noopener noreferrer">UPLOAD CLIP &rarr;</a>
+      </div>`;
+  }
+
+  function render() { renderTabs(); renderFilters(); renderPartner(); renderResults(); renderCta(); }
+
+  $("tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (b) { state.cat = b.dataset.cat; render(); } });
+  $("filters").addEventListener("change", (e) => {
+    const s = e.target.closest("select"); if (!s) return;
+    state.f[state.cat][s.dataset.key] = s.value; renderResults();
+  });
+  function toggleCard(el) {
+    const c = el.closest(".card"); if (!c) return;
+    const id = c.dataset.id, on = !c.classList.contains("open");
+    state.open[id] = on; c.classList.toggle("open", on);
+    const m = c.querySelector(".mid"); if (m) m.setAttribute("aria-expanded", String(on));
+  }
+  $("results").addEventListener("click", (e) => {
+    if (e.target.id === "reset") { state.f[state.cat] = {}; render(); return; }
+    const z = e.target.closest("[data-zoom]"); if (z) { openLb(z.dataset.zoom, z); return; }
+    if (e.target.closest("a")) return;
+    const m = e.target.closest(".mid"); if (m) toggleCard(m);
+  });
+  $("results").addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("mid")) { e.preventDefault(); toggleCard(e.target); }
+  });
+  $("results").addEventListener("error", (e) => {
+    const t = e.target; if (t && t.tagName === "IMG" && t.dataset.fb && t.src !== t.dataset.fb) t.src = t.dataset.fb;
+  }, true);
+
+  const lb = { items: [], i: 0, p: null, opener: null };
+  function renderLb() {
+    const it = lb.items[lb.i], n = lb.items.length, name = lb.p.brand + " " + lb.p.name;
+    $("lbImg").src = it.src; $("lbImg").alt = name + " " + it.label;
+    $("lbCap").textContent = name + " · " + it.label + (n > 1 ? " · " + (lb.i + 1) + "/" + n : "");
+    $("lbThumbs").hidden = n < 2;
+    $("lbThumbs").innerHTML = lb.items.map((x, k) =>
+      `<button type="button" class="lb-th" data-k="${k}" aria-label="${esc(x.label)}" aria-current="${k === lb.i}"><img src="${esc(x.src)}" data-fb="${esc(x.fb)}" alt=""></button>`).join("");
+  }
+  function openLb(id, opener) {
+    const p = products.find((x) => x.id === id); if (!p) return;
+    lb.p = p; lb.items = galleryFor(p); lb.i = 0; lb.opener = opener || null;
+    renderLb(); $("lb").classList.add("open"); document.body.style.overflow = "hidden"; $("lbClose").focus();
+  }
+  function closeLb() {
+    if (!$("lb").classList.contains("open")) return;
+    $("lb").classList.remove("open"); document.body.style.overflow = "";
+    if (lb.opener && lb.opener.focus) lb.opener.focus();
+  }
+  function stepLb(d) { if (lb.items.length > 1) { lb.i = (lb.i + d + lb.items.length) % lb.items.length; renderLb(); } }
+  $("lbClose").addEventListener("click", closeLb);
+  $("lb").addEventListener("click", (e) => { if (e.target === $("lb") || e.target.classList.contains("lb-main")) closeLb(); });
+  $("lbImg").addEventListener("click", () => stepLb(1));
+  $("lbThumbs").addEventListener("click", (e) => { const b = e.target.closest(".lb-th"); if (b) { lb.i = Number(b.dataset.k); renderLb(); } });
+  $("cta").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-leggings-zoom]");
+    if (btn) openLeggingsLb(Number(btn.dataset.leggingsZoom), btn);
+  });
+  $("cta").addEventListener("error", (e) => {
+    const t = e.target; if (t && t.tagName === "IMG" && t.dataset.fb && t.src !== t.dataset.fb) t.src = t.dataset.fb;
+  }, true);
+  const lbFallback = (e) => { const t = e.target; if (t && t.tagName === "IMG") { const fb = t.dataset.fb || (lb.items[lb.i] && lb.items[lb.i].fb); if (fb && t.src !== fb) t.src = fb; } };
+  $("lbImg").addEventListener("error", lbFallback);
+  $("lbThumbs").addEventListener("error", lbFallback, true);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLb();
+    else if ($("lb").classList.contains("open") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) stepLb(e.key === "ArrowRight" ? 1 : -1);
+  });
+
+  $("yr").textContent = new Date().getFullYear();
+  render();
+  loadSheet();
+}
+</script>
+</body>
+</html>
