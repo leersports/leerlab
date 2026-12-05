@@ -58,7 +58,7 @@ button,select,input{font:inherit;color:inherit}
 .thumbbtn{position:relative;display:block;width:var(--thumb);height:var(--thumb);padding:0;border:0;border-radius:16px;background:var(--panel2);overflow:hidden;cursor:zoom-in}
 .thumb{display:block;width:100%;height:100%;object-fit:cover}
 .thumbbtn::after{content:"";position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 2v8M2 6h8'/%3E%3C/svg%3E") center/12px no-repeat}
-.mid{min-width:0;cursor:pointer;border-radius:8px}
+.mid{min-width:0}
 .bl{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tx3)}
 .bl .brand{overflow:hidden;text-overflow:ellipsis}
 .badge{flex:none;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.1em}
@@ -66,7 +66,14 @@ button,select,input{font:inherit;color:inherit}
 .name{margin:2px 0 6px;font-size:16px;line-height:1.25;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pills{display:flex;flex-wrap:wrap;gap:4px}
 .pill{padding:3px 6px;border:1px solid var(--line);border-radius:7px;background:#1c1c20;color:var(--tx2);font-size:12px;font-weight:650;line-height:1.35;white-space:nowrap}
-.pill.hot{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.13);color:var(--em2)}
+.pill.sel-caf{border-color:#38bdf8;background:rgba(56,189,248,.18);color:#e0f2fe}
+.pill.sel-cit{border-color:#f59e0b;background:rgba(245,158,11,.18);color:#fef3c7}
+.pill.sel-ba{border-color:#10b981;background:rgba(16,185,129,.22);color:#d1fae5}
+.pill.sel-pro{border-color:#a855f7;background:rgba(168,85,247,.2);color:#f3e8ff}
+.pill.sel-bcaa{border-color:#ec4899;background:rgba(236,72,153,.2);color:#fce7f3}
+.pill.sel-ptype{border-color:#14b8a6;background:rgba(20,184,166,.2);color:#ccfbf1}
+.pill.sel-form{border-color:#eab308;background:rgba(234,179,8,.2);color:#fef9c3}
+.pill.sel-dose{border-color:#22c55e;background:rgba(34,197,94,.2);color:#dcfce7}
 .buy{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
 .price{font-size:19px;line-height:1;font-weight:800}
 .price small{font-size:11px;font-weight:600;color:var(--tx3)}
@@ -78,9 +85,6 @@ button,select,input{font:inherit;color:inherit}
 .acts{display:flex;flex-direction:column;gap:6px}
 .deal{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 13px;border-radius:10px;background:var(--em);color:#04130d;font-size:12.5px;font-weight:800;letter-spacing:.03em;text-decoration:none;white-space:nowrap}
 @media(min-width:600px){.deal{height:38px;padding:0 15px;font-size:13px}.name{font-size:18px}.pill{font-size:12.5px}.price{font-size:22px}}
-.more{display:none;grid-column:1/-1;margin-top:11px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:var(--tx2)}
-.card.open .more{display:block}
-.more b{color:var(--tx);font-weight:650}
 
 /* photo lightbox: big photo + extra photos underneath */
 .lb{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;align-items:center;padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:#060607}
@@ -376,7 +380,7 @@ if (typeof document !== "undefined") {
   const nf = new Intl.NumberFormat("en-US");
 
   let products = FALLBACK_PRODUCTS.map(normalizeRow);
-  const state = { cat: "pre", f: { pre: {}, protein: {}, creatine: {} }, open: {} };
+  const state = { cat: "pre", f: { pre: {}, protein: {}, creatine: {} } };
 
   const BRAND_COLORS = {
     "transparent labs": "#38bdf8", "cellucor": "#ef4444", "legion": "#3b82f6", "ronnie coleman": "#2563eb",
@@ -486,49 +490,39 @@ if (typeof document !== "undefined") {
       ? `<a class="partner" href="${esc(safeUrl(fp.url))}" target="_blank" rel="sponsored noopener noreferrer"><span class="tag">${esc(fp.tag)}</span><span class="txt">${esc(fp.text)}</span><span class="go">&rarr;</span></a>` : "";
   }
 
-  const pill = (t, hot) => `<span class="pill${hot ? " hot" : ""}">${esc(t)}</span>`;
+  const pill = (t, cls) => `<span class="pill${cls ? " " + cls : ""}">${esc(t)}</span>`;
   function pillsFor(p) {
+    const f = state.f[p.category] || {};
+    const active = (k) => (f[k] && f[k] !== "any");
     const o = [];
     if (p.category === "pre") {
       const cit = citScoop(p), caf = perScoop(p, p.caffeine_mg), ba = perScoop(p, p.beta_alanine_g);
-      o.push(pill(caf === null ? "Caffeine ?" : caf === 0 ? "Caffeine 0mg" : "Caffeine " + caf + "mg", false));
-      o.push(pill(cit === null ? "L-Citrulline ?" : "L-Citrulline " + (cit / 1000).toFixed(1) + "g", cit !== null && cit >= 6000));
-      o.push(pill(ba === null ? "Beta-Alanine ?" : "Beta-Alanine " + ba + "g", ba !== null && ba >= 3.2));
+      o.push(pill(caf === null ? "Caffeine ?" : caf === 0 ? "Caffeine 0mg" : "Caffeine " + caf + "mg", active("caf") ? "sel-caf" : ""));
+      o.push(pill(cit === null ? "L-Citrulline ?" : "L-Citrulline " + (cit / 1000).toFixed(1) + "g", active("cit") ? "sel-cit" : ""));
+      o.push(pill(ba === null ? "Beta-Alanine ?" : "Beta-Alanine " + ba + "g", active("ba") ? "sel-ba" : ""));
     } else if (p.category === "protein") {
       const pr = perScoop(p, p.protein_g), bc = num(p.bcaa_g);
-      o.push(pill(pr === null ? "Protein ?" : "Protein " + pr + "g", pr !== null && pr >= 25));
+      o.push(pill(pr === null ? "Protein ?" : "Protein " + pr + "g", active("pro") ? "sel-pro" : ""));
       if (bc !== null && bc > 0) {
-        o.push(pill("BCAA Included (" + bc + "g)", true));
+        o.push(pill("BCAA Included (" + bc + "g)", active("bcaa") ? "sel-bcaa" : ""));
       } else if (bc === 0) {
-        o.push(pill("No BCAA", false));
+        o.push(pill("No BCAA", ""));
       }
       const pt = { wpi: "Whey Isolate", blend: "Whey Blend", plant: "Plant" }[p.protein_type];
-      if (pt) o.push(pill(pt, false));
+      if (pt) o.push(pill(pt, active("ptype") ? "sel-ptype" : ""));
     } else {
       const cr = num(p.creatine_g);
-      o.push(pill(cr === null ? "Creatine ?" : "Creatine " + cr + "g", cr !== null && cr >= 5));
-      o.push(pill(p.form === "gummies" ? "Gummies" : "Powder", false));
+      o.push(pill(cr === null ? "Creatine ?" : "Creatine " + cr + "g", active("dose") ? "sel-dose" : ""));
+      o.push(pill(p.form === "gummies" ? "Gummies" : "Powder", active("form") ? "sel-form" : ""));
     }
     return o.join("");
   }
 
-  function detailsFor(p) {
-    const r = [];
-    if (p.category === "protein") {
-      const t = { wpi: "Whey Isolate", blend: "Whey Blend", plant: "Plant" }[p.protein_type];
-      if (t) r.push("<b>Protein Type</b> " + t);
-    } else if (p.category === "creatine" && p.form) {
-      r.push("<b>Form</b> " + (p.form === "gummies" ? "Creatine Monohydrate Gummies" : "Creatine Monohydrate Powder"));
-    }
-    return r.join("<br>");
-  }
-
   function card(p) {
-    const open = !!state.open[p.id];
     const ph = tubSvg(p), img = p.image_url || ph;
-    return `<article class="card${p.sponsored ? " sp" : ""}${open ? " open" : ""}" data-id="${esc(p.id)}">
+    return `<article class="card${p.sponsored ? " sp" : ""}" data-id="${esc(p.id)}">
       <button type="button" class="thumbbtn" data-zoom="${esc(p.id)}" aria-label="View photos of ${esc(p.brand + " " + p.name)}"><img class="thumb" src="${esc(img)}" data-fb="${esc(ph)}" alt="" width="112" height="112" loading="lazy" decoding="async"></button>
-      <div class="mid" role="button" tabindex="0" aria-expanded="${open}" aria-label="${esc(p.brand + " " + p.name)}: show details">
+      <div class="mid">
         <div class="bl"><span class="brand">${esc(p.brand)}</span>${p.sponsored ? '<span class="badge p">PARTNER</span>' : ""}</div>
         <div class="name">${esc(p.name)}</div>
         <div class="pills">${pillsFor(p)}</div>
@@ -539,13 +533,12 @@ if (typeof document !== "undefined") {
           <a class="deal" href="${esc(safeUrl(p.affiliate_url))}" target="_blank" rel="sponsored noopener noreferrer">CHECK PRICE &rarr;</a>
         </div>
       </div>
-      <div class="more">${detailsFor(p)}</div>
     </article>`;
   }
 
   function renderResults() {
     const list = sortProducts(products.filter((p) => matches(p, state.cat, state.f[state.cat])));
-    $("status").textContent = list.length ? list.length + " match" + (list.length === 1 ? "" : "es") + " · tap a card for details" : "";
+    $("status").textContent = list.length ? list.length + " match" + (list.length === 1 ? "" : "es") + " · tap + photo for details" : "";
     $("results").innerHTML = list.length ? list.map(card).join("") :
       `<div class="empty"><p><strong>No product matches every filter.</strong></p><p class="hint">Try another dose or reset filters.</p><button id="reset" class="btn2">Reset filters</button></div>`;
   }
@@ -610,20 +603,9 @@ if (typeof document !== "undefined") {
     const s = e.target.closest("select"); if (!s) return;
     state.f[state.cat][s.dataset.key] = s.value; renderResults();
   });
-  function toggleCard(el) {
-    const c = el.closest(".card"); if (!c) return;
-    const id = c.dataset.id, on = !c.classList.contains("open");
-    state.open[id] = on; c.classList.toggle("open", on);
-    const m = c.querySelector(".mid"); if (m) m.setAttribute("aria-expanded", String(on));
-  }
   $("results").addEventListener("click", (e) => {
     if (e.target.id === "reset") { state.f[state.cat] = {}; render(); return; }
     const z = e.target.closest("[data-zoom]"); if (z) { openLb(z.dataset.zoom, z); return; }
-    if (e.target.closest("a")) return;
-    const m = e.target.closest(".mid"); if (m) toggleCard(m);
-  });
-  $("results").addEventListener("keydown", (e) => {
-    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("mid")) { e.preventDefault(); toggleCard(e.target); }
   });
   $("results").addEventListener("error", (e) => {
     const t = e.target; if (t && t.tagName === "IMG" && t.dataset.fb && t.src !== t.dataset.fb) t.src = t.dataset.fb;
