@@ -7,7 +7,6 @@
 <meta name="description" content="Compare pre-workout, protein and creatine by the actual label dose. No login. Independent, affiliate-supported.">
 <meta name="theme-color" content="#09090b">
 <style>
-/* Pure CSS, no external scripts, fonts or stylesheets. */
 :root{
   --bg:#09090b; --panel:#111114; --panel2:#18181b; --line:#27272a; --line2:#3f3f46;
   --tx:#f4f4f5; --tx2:#a1a1aa; --tx3:#71717a;
@@ -22,7 +21,6 @@ button,select,input{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-/* header + segmented tabs */
 .top{position:sticky;top:0;z-index:30;background:rgba(9,9,11,.84);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .top .wrap{padding-top:10px;padding-bottom:10px}
 .brandrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -33,7 +31,6 @@ button,select,input{font:inherit;color:inherit}
 .tab{height:38px;border:0;border-radius:8px;background:transparent;color:var(--tx2);font-size:14.5px;font-weight:650;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--em);color:#04130d;font-weight:800}
 
-/* filters */
 .filters{display:grid;gap:6px;margin-top:10px;grid-template-columns:1fr}
 .sel{position:relative;height:54px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .sel label{position:absolute;left:14px;top:8px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--tx3);pointer-events:none}
@@ -43,7 +40,6 @@ button,select,input{font:inherit;color:inherit}
 @media(max-width:559px){.filters.many{grid-template-columns:1fr 1fr}.filters.many .sel label{left:10px;font-size:9.5px;letter-spacing:.05em}.filters.many .sel select{padding-left:10px;font-size:15px}}
 @media(min-width:560px){.filters{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}}
 
-/* featured partner slot (1 line) */
 .partner{display:flex;align-items:center;gap:9px;height:46px;margin-top:10px;padding:0 12px;border:1px solid rgba(16,185,129,.38);border-radius:10px;background:linear-gradient(90deg,rgba(16,185,129,.16),rgba(16,185,129,.04));color:var(--tx);text-decoration:none;font-size:14px}
 .partner .tag{flex:none;padding:3px 7px;border-radius:4px;background:var(--em);color:#04130d;font-size:10.5px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
 .partner .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
@@ -51,7 +47,6 @@ button,select,input{font:inherit;color:inherit}
 
 .status{margin:12px 2px 8px;font-size:13px;color:var(--tx3)}
 
-/* product card (large photo, readable type) */
 .card{--thumb:84px;position:relative;display:grid;grid-template-columns:var(--thumb) minmax(0,1fr) auto;column-gap:10px;align-items:center;margin-bottom:10px;padding:12px 10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 @media(min-width:560px){.card{--thumb:112px;column-gap:16px;padding:14px 16px 16px}}
 .card.sp{border-color:rgba(16,185,129,.5)}
@@ -86,7 +81,6 @@ button,select,input{font:inherit;color:inherit}
 .deal{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 13px;border-radius:10px;background:var(--em);color:#04130d;font-size:12.5px;font-weight:800;letter-spacing:.03em;text-decoration:none;white-space:nowrap}
 @media(min-width:600px){.deal{height:38px;padding:0 15px;font-size:13px}.name{font-size:18px}.pill{font-size:12.5px}.price{font-size:22px}}
 
-/* photo lightbox: big photo + extra photos underneath */
 .lb{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;align-items:center;padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:#060607}
 .lb.open{display:flex}
 .lb-x{flex:none;align-self:flex-end;width:44px;height:44px;border:0;border-radius:50%;background:#18181b;color:#fff;font-size:20px;line-height:1;cursor:pointer}
@@ -104,7 +98,6 @@ button,select,input{font:inherit;color:inherit}
 .empty p{margin:0}
 .empty .btn2{height:44px;margin-top:12px;padding:0 16px;border:1px solid var(--em);border-radius:10px;background:transparent;color:var(--em);font-weight:700;cursor:pointer}
 
-/* bottom CTAs (both always visible) */
 .cta-stack{display:grid;gap:12px;margin-top:18px}
 .cta{padding:20px;border-radius:18px;border:1.5px solid var(--em);background:linear-gradient(180deg,rgba(16,185,129,.12),#0c0c0f)}
 .cta.hot{border-color:var(--red);background:linear-gradient(180deg,rgba(239,68,68,.16),#0c0c0f)}
@@ -117,7 +110,6 @@ button,select,input{font:inherit;color:inherit}
 .cta-shot span{font-size:10.5px;line-height:1.2;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cta.hot .btn{background:var(--red);color:#fff}
 
-/* footer */
 .foot{margin-top:28px;padding:26px 0 34px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.65;color:var(--tx3)}
 .foot p{margin:0 0 10px}
 .foot strong{color:var(--tx2)}
@@ -133,7 +125,7 @@ button,select,input{font:inherit;color:inherit}
   <div class="wrap">
     <div class="brandrow">
       <h1 class="logo">LEERSPORTS <span>LABS</span></h1>
-      <span class="sub">Independent · no login</span>
+      <span class="sub">Independent &middot; no login</span>
     </div>
     <nav id="tabs" class="tabs" role="tablist" aria-label="Category"></nav>
   </div>
@@ -147,35 +139,25 @@ button,select,input{font:inherit;color:inherit}
   <section id="cta" class="cta-stack" aria-label="Offers and coaching"></section>
 
   <footer class="foot">
-    <p><strong>Affiliate disclosure.</strong> Leersports Labs participates in affiliate programs, including Muscle & Strength. If you buy through a product link, we may earn a commission at no extra cost to you. Items marked PARTNER, and the featured partner banner, are paid placements and are always shown first. Commissions and partnerships do not change the dosage numbers shown.</p>
+    <p><strong>Affiliate disclosure.</strong> Leersports Labs participates in affiliate programs, including Muscle &amp; Strength. If you buy through a product link, we may earn a commission at no extra cost to you. Items marked PARTNER, and the featured partner banner, are paid placements and are always shown first. Commissions and partnerships do not change the dosage numbers shown.</p>
     <p><strong>Trademarks and labels.</strong> All product names, brands and logos are trademarks of their respective owners, and Leersports Labs is not affiliated with or endorsed by them. Product images are illustrations. Formulas change often. Dosages, prices and serving sizes are shown for comparison only and may be out of date. Always read the current product label before you buy or use a product. Prices are per serving, approximate, and set by the retailer.</p>
     <p><strong>Not medical advice.</strong> This site is for education. It is not medical advice and does not diagnose, treat or prevent any condition. Talk to a doctor before using stimulants or supplements, especially if you are pregnant, under 18, have a heart condition or high blood pressure, or take medication.</p>
-    <p>© <span id="yr"></span> Leersports Labs. Independent, no login, no tracking pixels.</p>
+    <p>&copy; <span id="yr"></span> Leersports Labs. Independent, no login, no tracking pixels.</p>
   </footer>
 </main>
 
-<!-- photo lightbox -->
 <div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="Product photos">
-  <button type="button" id="lbClose" class="lb-x" aria-label="Close photos">✕</button>
+  <button type="button" id="lbClose" class="lb-x" aria-label="Close photos">&#10005;</button>
   <div class="lb-main"><img id="lbImg" alt=""></div>
   <p id="lbCap" class="lb-cap"></p>
   <div id="lbThumbs" class="lb-thumbs"></div>
 </div>
 
 <script>
-/* ======================================================================
-   CONFIG: paste your links here. Nothing else needs editing.
-   ====================================================================== */
+const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSFfCQgOzc30_sOrTxF9kdW5W_RYAT2rVuAtBpwr7g5I1S83jA3Q7thyZGSYx3UHtZD33R-lGoWCQLk/pub?gid=449664101&single=true&output=csv";
+const COACHING_URL = "https://leersports.com";
+const CHECKOUT_URL = "https://leersports.com";
 
-// 1) GOOGLE SHEETS: File > Share > Publish to web > pick the sheet tab > "Comma-separated values (.csv)" > Publish.
-//    Paste the URL between the quotes. Leave "" to use the built-in product list below.
-const GOOGLE_SHEET_CSV_URL ="https://docs.google.com/spreadsheets/d/e/2PACX-1vSFfCQgOzc30_sOrTxF9kdW5W_RYAT2rVuAtBpwr7g5I1S83jA3Q7thyZGSYx3UHtZD33R-lGoWCQLk/pub?gid=449664101&single=true&output=csv";
-
-// 2) CALL-TO-ACTION LINKS
-const COACHING_URL = "https://leersports.com";        // free 15-sec form check page
-const CHECKOUT_URL = "https://leersports.com";        // $30 leggings checkout link
-
-// 2b) LEGGINGS GALLERY PHOTOS (put files in the same folder as index.html when deploying)
 const LEGGINGS_PHOTOS = [
   { src: "./leggings-front.jpg", label: "Front fit" },
   { src: "./leggings-back.jpg", label: "Back / squat-proof" },
@@ -183,17 +165,10 @@ const LEGGINGS_PHOTOS = [
   { src: "./leggings-detail.jpg", label: "Product detail" }
 ];
 
-// 3) FEATURED PARTNER BANNER (1 line, under the filters). Set enabled:true once you have a live partner deal.
 const FEATURED_PARTNER = { enabled: false, tag: "PARTNER", text: "", url: "#affiliate-link" };
-
-// 4) LISTING RULE. Set true during initial launch if you want all rows shown while verifying labels.
 const SHOW_UNVERIFIED = true;
 
-/* ======================================================================
-   FALLBACK PRODUCT DATA (used when the Sheet URL is empty or unreachable)
-   ====================================================================== */
 const FALLBACK_PRODUCTS = [
-  // ---------- PRE-WORKOUT ----------
   { id:"tl-bulk", category:"pre", name:"BULK Pre-Workout", brand:"Transparent Labs", serving:"1 scoop (20.9 g)", servings_per_container:30,
     price_per_serving:1.56, citrulline_mg:8000, citrulline_form:"Citrulline Malate 2:1", caffeine_mg:325, beta_alanine_g:4.0,
     sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
@@ -215,8 +190,6 @@ const FALLBACK_PRODUCTS = [
   { id:"gorilla-mode", category:"pre", name:"Mode", brand:"Gorilla Mind", serving:"1 scoop", servings_per_container:null,
     price_per_serving:null, citrulline_mg:8000, citrulline_form:"L-Citrulline", caffeine_mg:350, beta_alanine_g:null,
     sponsored:false, affiliate_url:"#affiliate-link", verified:false, note:"" },
-
-  // ---------- PROTEIN ----------
   { id:"on-gold", category:"protein", name:"Gold Standard 100% Whey", brand:"Optimum Nutrition", serving:"1 scoop (32 g)", servings_per_container:28,
     price_per_serving:null, protein_g:24, protein_type:"blend", amino_g:null,
     sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
@@ -235,8 +208,6 @@ const FALLBACK_PRODUCTS = [
   { id:"vega-sport", category:"protein", name:"Sport Premium Protein", brand:"Vega", serving:"1 scoop", servings_per_container:null,
     price_per_serving:2.33, protein_g:30, protein_type:"plant", amino_g:null,
     sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
-
-  // ---------- CREATINE ----------
   { id:"on-gummies", category:"creatine", name:"Creatine Monohydrate Gummies", brand:"Optimum Nutrition", serving:"3 gummies", servings_per_container:35,
     price_per_serving:1.14, creatine_g:5, form:"gummies",
     sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
@@ -248,9 +219,6 @@ const FALLBACK_PRODUCTS = [
     sponsored:false, affiliate_url:"#affiliate-link", verified:false, note:"" }
 ];
 
-/* ======================================================================
-   ENGINE
-   ====================================================================== */
 const CATS = [
   { id:"pre", label:"Pre-Workout" },
   { id:"protein", label:"Protein" },
@@ -275,24 +243,18 @@ const FILTERS = {
 };
 
 const num = (v) => (v === null || v === undefined || v === "" || isNaN(Number(v))) ? null : Number(v);
-
-function aminoOf(p) {
-  return num(p.amino_g);
-}
-
+function aminoOf(p) { return num(p.amino_g); }
 function lCitrulline(p) {
   const mg = num(p.citrulline_mg);
   if (mg === null) return null;
   return /malate/i.test(p.citrulline_form || "") ? Math.round(mg * 2 / 3) : mg;
 }
-
 function scoopsOf(p) { const s = num(p.scoops_per_serving); return s !== null && s > 0 ? s : 1; }
 function perScoop(p, grams) {
   const g = num(grams);
   return g === null ? null : Math.round((g / scoopsOf(p)) * 100) / 100;
 }
 function citScoop(p) { const c = lCitrulline(p); return c === null ? null : Math.round(c / scoopsOf(p)); }
-
 function isListed(p) {
   const showAll = typeof SHOW_UNVERIFIED !== "undefined" && SHOW_UNVERIFIED === true;
   return (showAll || p.verified === true) && p.in_stock !== false;
@@ -376,12 +338,9 @@ function csvToProducts(text) {
     .filter((p) => p.name && p.category);
 }
 
-/* ======================================================================
-   UI
-   ====================================================================== */
 if (typeof document !== "undefined") {
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safeUrl = (u) => (/^(https?:\/\/|#)/i.test(u || "") ? u : "#affiliate-link");
   const nf = new Intl.NumberFormat("en-US");
 
@@ -527,7 +486,7 @@ if (typeof document !== "undefined") {
   function renderPartner() {
     const fp = FEATURED_PARTNER;
     $("partner").innerHTML = fp && fp.enabled && fp.text
-      ? `<a class="partner" href="${esc(safeUrl(fp.url))}" target="_blank" rel="sponsored noopener noreferrer"><span class="tag">${esc(fp.tag)}</span><span class="txt">${esc(fp.text)}</span><span class="go">→</span></a>` : "";
+      ? `<a class="partner" href="${esc(safeUrl(fp.url))}" target="_blank" rel="sponsored noopener noreferrer"><span class="tag">${esc(fp.tag)}</span><span class="txt">${esc(fp.text)}</span><span class="go">&rarr;</span></a>` : "";
   }
 
   const pill = (t, cls) => `<span class="pill${cls ? " " + cls : ""}">${esc(t)}</span>`;
@@ -568,7 +527,7 @@ if (typeof document !== "undefined") {
       <div class="buy">
         ${num(p.servings_per_container) === null ? '<div class="srvs srvs-main na">servings ?</div>' : '<div class="srvs srvs-main">' + num(p.servings_per_container) + " servings</div>"}
         <div class="acts">
-          <a class="deal" href="${esc(safeUrl(p.affiliate_url))}" target="_blank" rel="sponsored noopener noreferrer">CHECK PRICE →</a>
+          <a class="deal" href="${esc(safeUrl(p.affiliate_url))}" target="_blank" rel="sponsored noopener noreferrer">CHECK PRICE &rarr;</a>
         </div>
       </div>
     </article>`;
@@ -622,15 +581,15 @@ if (typeof document !== "undefined") {
     ).join("");
     $("cta").innerHTML = `
       <div class="cta">
-        <h2>LEERSPORTS Unique Design Compression Leggings — Project 01 (Size M · 300 Units)</h2>
+        <h2>LEERSPORTS Unique Design Compression Leggings &mdash; Project 01 (Size M &middot; 300 Units)</h2>
         <p>Original in-house design in Size M. Limited to 300 pairs with Free USPS Tracked Shipping included.</p>
-        <a class="btn" href="${esc(safeUrl(CHECKOUT_URL))}" target="_blank" rel="noopener noreferrer">CLAIM SIZE M PAIR — $30 →</a>
+        <a class="btn" href="${esc(safeUrl(CHECKOUT_URL))}" target="_blank" rel="noopener noreferrer">CLAIM SIZE M PAIR &mdash; $30 &rarr;</a>
         <div class="cta-shots" aria-label="Leggings photos">${shotsHtml}</div>
       </div>
       <div class="cta hot">
         <h2>Need form check? Upload your video.</h2>
         <p>15 seconds in, 1 sticking-point fix out. Free from Leersports.</p>
-        <a class="btn" href="${esc(safeUrl(COACHING_URL))}" target="_blank" rel="noopener noreferrer">UPLOAD CLIP →</a>
+        <a class="btn" href="${esc(safeUrl(COACHING_URL))}" target="_blank" rel="noopener noreferrer">UPLOAD CLIP &rarr;</a>
       </div>`;
   }
 
