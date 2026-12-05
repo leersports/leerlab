@@ -70,7 +70,7 @@ button,select,input{font:inherit;color:inherit}
 .pill.sel-cit{border-color:#f59e0b;background:rgba(245,158,11,.18);color:#fef3c7}
 .pill.sel-ba{border-color:#10b981;background:rgba(16,185,129,.22);color:#d1fae5}
 .pill.sel-pro{border-color:#a855f7;background:rgba(168,85,247,.2);color:#f3e8ff}
-.pill.sel-bcaa{border-color:#ec4899;background:rgba(236,72,153,.2);color:#fce7f3}
+.pill.sel-amino{border-color:#ec4899;background:rgba(236,72,153,.2);color:#fce7f3}
 .pill.sel-ptype{border-color:#14b8a6;background:rgba(20,184,166,.2);color:#ccfbf1}
 .pill.sel-form{border-color:#eab308;background:rgba(234,179,8,.2);color:#fef9c3}
 .pill.sel-dose{border-color:#22c55e;background:rgba(34,197,94,.2);color:#dcfce7}
@@ -133,7 +133,7 @@ button,select,input{font:inherit;color:inherit}
   <div class="wrap">
     <div class="brandrow">
       <h1 class="logo">LEERSPORTS <span>LABS</span></h1>
-      <span class="sub">Independent &middot; no login</span>
+      <span class="sub">Independent · no login</span>
     </div>
     <nav id="tabs" class="tabs" role="tablist" aria-label="Category"></nav>
   </div>
@@ -147,16 +147,16 @@ button,select,input{font:inherit;color:inherit}
   <section id="cta" class="cta-stack" aria-label="Offers and coaching"></section>
 
   <footer class="foot">
-    <p><strong>Affiliate disclosure.</strong> Leersports Labs participates in affiliate programs, including Muscle &amp; Strength. If you buy through a product link, we may earn a commission at no extra cost to you. Items marked PARTNER, and the featured partner banner, are paid placements and are always shown first. Commissions and partnerships do not change the dosage numbers shown.</p>
+    <p><strong>Affiliate disclosure.</strong> Leersports Labs participates in affiliate programs, including Muscle & Strength. If you buy through a product link, we may earn a commission at no extra cost to you. Items marked PARTNER, and the featured partner banner, are paid placements and are always shown first. Commissions and partnerships do not change the dosage numbers shown.</p>
     <p><strong>Trademarks and labels.</strong> All product names, brands and logos are trademarks of their respective owners, and Leersports Labs is not affiliated with or endorsed by them. Product images are illustrations. Formulas change often. Dosages, prices and serving sizes are shown for comparison only and may be out of date. Always read the current product label before you buy or use a product. Prices are per serving, approximate, and set by the retailer.</p>
     <p><strong>Not medical advice.</strong> This site is for education. It is not medical advice and does not diagnose, treat or prevent any condition. Talk to a doctor before using stimulants or supplements, especially if you are pregnant, under 18, have a heart condition or high blood pressure, or take medication.</p>
-    <p>&copy; <span id="yr"></span> Leersports Labs. Independent, no login, no tracking pixels.</p>
+    <p>© <span id="yr"></span> Leersports Labs. Independent, no login, no tracking pixels.</p>
   </footer>
 </main>
 
 <!-- photo lightbox -->
 <div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="Product photos">
-  <button type="button" id="lbClose" class="lb-x" aria-label="Close photos">&#10005;</button>
+  <button type="button" id="lbClose" class="lb-x" aria-label="Close photos">✕</button>
   <div class="lb-main"><img id="lbImg" alt=""></div>
   <p id="lbCap" class="lb-cap"></p>
   <div id="lbThumbs" class="lb-thumbs"></div>
@@ -218,22 +218,22 @@ const FALLBACK_PRODUCTS = [
 
   // ---------- PROTEIN ----------
   { id:"on-gold", category:"protein", name:"Gold Standard 100% Whey", brand:"Optimum Nutrition", serving:"1 scoop (32 g)", servings_per_container:28,
-    price_per_serving:null, protein_g:24, protein_type:"blend", bcaa_g:5.5,
+    price_per_serving:null, protein_g:24, protein_type:"blend", amino_g:null,
     sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
   { id:"dymatize-iso100", category:"protein", name:"ISO100 Hydrolyzed", brand:"Dymatize", serving:"1 scoop (30-32 g)", servings_per_container:30,
-    price_per_serving:null, protein_g:25, protein_type:"wpi", bcaa_g:5.5,
+    price_per_serving:null, protein_g:25, protein_type:"wpi", amino_g:null,
     sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
   { id:"isopure-zero", category:"protein", name:"Zero Carb Whey Isolate", brand:"Isopure", serving:"1 scoop", servings_per_container:null,
-    price_per_serving:null, protein_g:25, protein_type:"wpi", bcaa_g:null,
+    price_per_serving:null, protein_g:25, protein_type:"wpi", amino_g:null,
     sponsored:false, affiliate_url:"#affiliate-link", verified:false, note:"" },
   { id:"tl-isolate", category:"protein", name:"Grass-Fed Whey Isolate", brand:"Transparent Labs", serving:"1 scoop", servings_per_container:null,
-    price_per_serving:null, protein_g:28, protein_type:"wpi", bcaa_g:null,
+    price_per_serving:null, protein_g:28, protein_type:"wpi", amino_g:null,
     sponsored:false, affiliate_url:"#affiliate-link", verified:false, note:"" },
   { id:"gol-sport", category:"protein", name:"Organic Vegan Sport", brand:"Garden of Life", serving:"2 scoops (42 g)", servings_per_container:null,
-    price_per_serving:1.99, protein_g:30, scoops_per_serving:2, protein_type:"plant", bcaa_g:5.0,
+    price_per_serving:1.99, protein_g:30, scoops_per_serving:2, protein_type:"plant", amino_g:null,
     sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
   { id:"vega-sport", category:"protein", name:"Sport Premium Protein", brand:"Vega", serving:"1 scoop", servings_per_container:null,
-    price_per_serving:2.33, protein_g:30, protein_type:"plant", bcaa_g:5.0,
+    price_per_serving:2.33, protein_g:30, protein_type:"plant", amino_g:null,
     sponsored:false, affiliate_url:"#affiliate-link", verified:true, note:"" },
 
   // ---------- CREATINE ----------
@@ -264,17 +264,21 @@ const FILTERS = {
     { key:"ba",  label:"Beta-Alanine per Scoop", opts:[["any","Any"],["zero","0g (Zero Itch)"],["clinical","3.2g+ (Clinical Endurance)"]] }
   ],
   protein: [
-    { key:"pro", label:"Protein per Scoop", opts:[["any","Any"],["20","20g+"],["25","25g+"],["30","30g+"]] },
-    { key:"bcaa", label:"BCAA", opts:[["any","Any"],["included","Included"]] },
-    { key:"ptype", label:"Protein Type", opts:[["any","Any"],["wpi","Whey Isolate"],["blend","Whey Blend"],["plant","Plant"]] }
+    { key:"pro", label:"Protein per Scoop", dynamic:"pro" },
+    { key:"amino", label:"Amino", dynamic:"amino" },
+    { key:"ptype", label:"Protein Type", opts:[["any","Any"],["wpi","Whey Isolate"],["blend","Whey Blend"],["plant","Plant"],["soy","Soy"]] }
   ],
   creatine: [
     { key:"form", label:"Form", opts:[["any","Any"],["powder","Creatine Monohydrate Powder"],["gummies","Creatine Monohydrate Gummies"]] },
-    { key:"dose", label:"Creatine per Serving", opts:[["any","Any"],["full","5g+"]] }
+    { key:"dose", label:"Creatine per Serving", dynamic:"dose" }
   ]
 };
 
 const num = (v) => (v === null || v === undefined || v === "" || isNaN(Number(v))) ? null : Number(v);
+
+function aminoOf(p) {
+  return num(p.amino_g);
+}
 
 function lCitrulline(p) {
   const mg = num(p.citrulline_mg);
@@ -306,13 +310,14 @@ function matches(p, cat, f) {
     if (v("ba") === "zero" && ba !== 0) return false;
     if (v("ba") === "clinical" && !(ba !== null && ba >= 3.2)) return false;
   } else if (cat === "protein") {
-    const pro = perScoop(p, p.protein_g), bcaa = num(p.bcaa_g);
-    if (v("pro") !== "any" && !(pro !== null && pro >= Number(v("pro")))) return false;
-    if (v("bcaa") === "included" && !(bcaa !== null && bcaa > 0)) return false;
+    const pro = perScoop(p, p.protein_g), am = aminoOf(p);
+    if (v("pro") !== "any" && pro !== Number(v("pro"))) return false;
+    if (v("amino") !== "any" && am !== Number(v("amino"))) return false;
     if (v("ptype") !== "any" && p.protein_type !== v("ptype")) return false;
   } else if (cat === "creatine") {
+    const cr = num(p.creatine_g);
     if (v("form") !== "any" && p.form !== v("form")) return false;
-    if (v("dose") === "full" && !(num(p.creatine_g) !== null && num(p.creatine_g) >= 5)) return false;
+    if (v("dose") !== "any" && cr !== Number(v("dose"))) return false;
   }
   return true;
 }
@@ -346,13 +351,14 @@ function normalizeRow(o) {
   const urls = (v) => (Array.isArray(v) ? v : String(v || "").split("|")).map((s) => String(s).trim()).filter((s) => /^https?:\/\//i.test(s));
   const catRaw = String(o.category || "").toLowerCase();
   const category = catRaw.startsWith("pre") ? "pre" : catRaw.startsWith("prot") ? "protein" : catRaw.startsWith("cre") ? "creatine" : "";
+  const aminoRaw = o.amino_g !== undefined && o.amino_g !== "" ? o.amino_g : o.amino_acid_g;
   return {
     id: o.id || (o.brand + "-" + o.name).toLowerCase().replace(/[^a-z0-9]+/g, "-"),
     category, name: o.name || "", brand: o.brand || "", serving: o.serving || "",
     servings_per_container: num(o.servings_per_container), price_per_serving: num(o.price_per_serving),
     citrulline_mg: num(o.citrulline_mg), citrulline_form: o.citrulline_form || "", caffeine_mg: num(o.caffeine_mg),
     beta_alanine_g: num(o.beta_alanine_g), protein_g: num(o.protein_g), scoops_per_serving: num(o.scoops_per_serving),
-    bcaa_g: num(o.bcaa_g), protein_type: String(o.protein_type || "").toLowerCase(),
+    amino_g: num(aminoRaw), protein_type: String(o.protein_type || "").toLowerCase(),
     creatine_g: num(o.creatine_g), form: String(o.form || "").toLowerCase(),
     sponsored: bool(o.sponsored), affiliate_url: (o.affiliate_url || "").trim() || "#affiliate-link",
     verified: o.verified === undefined || o.verified === "" ? false : bool(o.verified), note: o.note || "",
@@ -375,7 +381,7 @@ function csvToProducts(text) {
    ====================================================================== */
 if (typeof document !== "undefined") {
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
   const safeUrl = (u) => (/^(https?:\/\/|#)/i.test(u || "") ? u : "#affiliate-link");
   const nf = new Intl.NumberFormat("en-US");
 
@@ -413,9 +419,10 @@ if (typeof document !== "undefined") {
       rows.push(["Caffeine", num(p.caffeine_mg) === null ? dash : p.caffeine_mg + "mg"]);
       rows.push(["Beta-Alanine", num(p.beta_alanine_g) === null ? dash : p.beta_alanine_g + "g"]);
     } else if (p.category === "protein") {
+      const am = aminoOf(p);
       rows.push(["Protein", num(p.protein_g) === null ? dash : p.protein_g + "g"]);
-      rows.push(["BCAA", num(p.bcaa_g) === null ? dash : p.bcaa_g + "g"]);
-      rows.push(["Protein Type", { wpi: "Whey Isolate", blend: "Whey Blend", plant: "Plant" }[p.protein_type] || dash]);
+      rows.push(["Amino", am === null ? dash : am + "g"]);
+      rows.push(["Protein Type", { wpi: "Whey Isolate", blend: "Whey Blend", plant: "Plant", soy: "Soy" }[p.protein_type] || dash]);
     } else {
       rows.push(["Creatine", num(p.creatine_g) === null ? dash : p.creatine_g + "g"]);
       rows.push(["Form", p.form === "gummies" ? "Gummies" : "Powder"]);
@@ -460,9 +467,34 @@ if (typeof document !== "undefined") {
     return [["any", "Any"]].concat(sorted.map((mg) => [String(mg), mg === 0 ? "Caffeine 0mg" : "Caffeine " + mg + "mg"]));
   }
 
-  function getDynamicBcaaOpts() {
-    const hasAnyBcaa = products.some((p) => isListed(p) && p.category === "protein" && num(p.bcaa_g) !== null && num(p.bcaa_g) > 0);
-    return hasAnyBcaa ? [["any", "Any"], ["included", "Included"]] : [["any", "Any"]];
+  function getDynamicProOpts() {
+    const set = new Set();
+    products.filter((p) => isListed(p) && p.category === "protein").forEach((p) => {
+      const g = perScoop(p, p.protein_g);
+      if (g !== null) set.add(g);
+    });
+    const sorted = Array.from(set).sort((a, b) => a - b);
+    return [["any", "Any"]].concat(sorted.map((g) => [String(g), "Protein " + g + "g"]));
+  }
+
+  function getDynamicCreatineOpts() {
+    const set = new Set();
+    products.filter((p) => isListed(p) && p.category === "creatine").forEach((p) => {
+      const g = num(p.creatine_g);
+      if (g !== null) set.add(g);
+    });
+    const sorted = Array.from(set).sort((a, b) => a - b);
+    return [["any", "Any"]].concat(sorted.map((g) => [String(g), "Creatine " + g + "g"]));
+  }
+
+  function getDynamicAminoOpts() {
+    const set = new Set();
+    products.filter((p) => isListed(p) && p.category === "protein").forEach((p) => {
+      const am = aminoOf(p);
+      if (am !== null) set.add(am);
+    });
+    const sorted = Array.from(set).sort((a, b) => a - b);
+    return [["any", "Any"]].concat(sorted.map((g) => [String(g), "Amino " + g + "g"]));
   }
 
   function renderTabs() {
@@ -470,12 +502,20 @@ if (typeof document !== "undefined") {
       `<button class="tab" role="tab" aria-selected="${c.id === state.cat}" data-cat="${c.id}">${c.label}</button>`).join("");
   }
 
+  function filterOptsFor(f) {
+    if (f.dynamic === "caf") return getDynamicCafOpts();
+    if (f.dynamic === "pro") return getDynamicProOpts();
+    if (f.dynamic === "dose") return getDynamicCreatineOpts();
+    if (f.dynamic === "amino") return getDynamicAminoOpts();
+    return f.opts;
+  }
+
   function renderFilters() {
     const fl = FILTERS[state.cat];
     $("filters").style.setProperty("--n", Math.min(fl.length, 3));
     $("filters").classList.toggle("many", fl.length > 3);
     $("filters").innerHTML = fl.map((f) => {
-      const opts = f.dynamic === "caf" ? getDynamicCafOpts() : f.key === "bcaa" ? getDynamicBcaaOpts() : f.opts;
+      const opts = filterOptsFor(f);
       const validValues = new Set(opts.map(([v]) => v));
       const cur = validValues.has(state.f[state.cat][f.key]) ? state.f[state.cat][f.key] : "any";
       state.f[state.cat][f.key] = cur;
@@ -487,7 +527,7 @@ if (typeof document !== "undefined") {
   function renderPartner() {
     const fp = FEATURED_PARTNER;
     $("partner").innerHTML = fp && fp.enabled && fp.text
-      ? `<a class="partner" href="${esc(safeUrl(fp.url))}" target="_blank" rel="sponsored noopener noreferrer"><span class="tag">${esc(fp.tag)}</span><span class="txt">${esc(fp.text)}</span><span class="go">&rarr;</span></a>` : "";
+      ? `<a class="partner" href="${esc(safeUrl(fp.url))}" target="_blank" rel="sponsored noopener noreferrer"><span class="tag">${esc(fp.tag)}</span><span class="txt">${esc(fp.text)}</span><span class="go">→</span></a>` : "";
   }
 
   const pill = (t, cls) => `<span class="pill${cls ? " " + cls : ""}">${esc(t)}</span>`;
@@ -501,14 +541,12 @@ if (typeof document !== "undefined") {
       o.push(pill(cit === null ? "L-Citrulline ?" : "L-Citrulline " + (cit / 1000).toFixed(1) + "g", active("cit") ? "sel-cit" : ""));
       o.push(pill(ba === null ? "Beta-Alanine ?" : "Beta-Alanine " + ba + "g", active("ba") ? "sel-ba" : ""));
     } else if (p.category === "protein") {
-      const pr = perScoop(p, p.protein_g), bc = num(p.bcaa_g);
+      const pr = perScoop(p, p.protein_g), am = aminoOf(p);
       o.push(pill(pr === null ? "Protein ?" : "Protein " + pr + "g", active("pro") ? "sel-pro" : ""));
-      if (bc !== null && bc > 0) {
-        o.push(pill("BCAA Included (" + bc + "g)", active("bcaa") ? "sel-bcaa" : ""));
-      } else if (bc === 0) {
-        o.push(pill("No BCAA", ""));
+      if (am !== null) {
+        o.push(pill("Amino " + am + "g", active("amino") ? "sel-amino" : ""));
       }
-      const pt = { wpi: "Whey Isolate", blend: "Whey Blend", plant: "Plant" }[p.protein_type];
+      const pt = { wpi: "Whey Isolate", blend: "Whey Blend", plant: "Plant", soy: "Soy" }[p.protein_type];
       if (pt) o.push(pill(pt, active("ptype") ? "sel-ptype" : ""));
     } else {
       const cr = num(p.creatine_g);
@@ -530,7 +568,7 @@ if (typeof document !== "undefined") {
       <div class="buy">
         ${num(p.servings_per_container) === null ? '<div class="srvs srvs-main na">servings ?</div>' : '<div class="srvs srvs-main">' + num(p.servings_per_container) + " servings</div>"}
         <div class="acts">
-          <a class="deal" href="${esc(safeUrl(p.affiliate_url))}" target="_blank" rel="sponsored noopener noreferrer">CHECK PRICE &rarr;</a>
+          <a class="deal" href="${esc(safeUrl(p.affiliate_url))}" target="_blank" rel="sponsored noopener noreferrer">CHECK PRICE →</a>
         </div>
       </div>
     </article>`;
@@ -584,15 +622,15 @@ if (typeof document !== "undefined") {
     ).join("");
     $("cta").innerHTML = `
       <div class="cta">
-        <h2>LEERSPORTS Unique Design Compression Leggings &mdash; Project 01 (Size M &middot; 300 Units)</h2>
+        <h2>LEERSPORTS Unique Design Compression Leggings — Project 01 (Size M · 300 Units)</h2>
         <p>Original in-house design in Size M. Limited to 300 pairs with Free USPS Tracked Shipping included.</p>
-        <a class="btn" href="${esc(safeUrl(CHECKOUT_URL))}" target="_blank" rel="noopener noreferrer">CLAIM SIZE M PAIR &mdash; $30 &rarr;</a>
+        <a class="btn" href="${esc(safeUrl(CHECKOUT_URL))}" target="_blank" rel="noopener noreferrer">CLAIM SIZE M PAIR — $30 →</a>
         <div class="cta-shots" aria-label="Leggings photos">${shotsHtml}</div>
       </div>
       <div class="cta hot">
         <h2>Need form check? Upload your video.</h2>
         <p>15 seconds in, 1 sticking-point fix out. Free from Leersports.</p>
-        <a class="btn" href="${esc(safeUrl(COACHING_URL))}" target="_blank" rel="noopener noreferrer">UPLOAD CLIP &rarr;</a>
+        <a class="btn" href="${esc(safeUrl(COACHING_URL))}" target="_blank" rel="noopener noreferrer">UPLOAD CLIP →</a>
       </div>`;
   }
 
