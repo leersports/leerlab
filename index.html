@@ -229,8 +229,8 @@ const CATS = [
 const FILTERS = {
   pre: [
     { key:"caf", label:"Caffeine per Scoop", dynamic:"caf" },
-    { key:"cit", label:"L-Citrulline per Scoop", opts:[["any","Any"],["clinical","6,000mg+ (Clinical)"],["max","8,000mg+ (Max)"]] },
-    { key:"ba",  label:"Beta-Alanine per Scoop", opts:[["any","Any"],["zero","0g (Zero Itch)"],["clinical","3.2g+ (Clinical Endurance)"]] }
+    { key:"cit", label:"L-Citrulline per Scoop", dynamic:"cit" },
+    { key:"ba",  label:"Beta-Alanine per Scoop", dynamic:"ba" }
   ],
   protein: [
     { key:"pro", label:"Protein per Scoop", dynamic:"pro" },
@@ -266,12 +266,13 @@ function matches(p, cat, f) {
   if (p.category !== cat) return false;
   const v = (k) => (f && f[k]) || "any";
   if (cat === "pre") {
-    const cit = citScoop(p), caf = perScoop(p, p.caffeine_mg), ba = perScoop(p, p.beta_alanine_g);
-    if (v("cit") === "clinical" && !(cit !== null && cit >= 6000)) return false;
-    if (v("cit") === "max" && !(cit !== null && cit >= 8000)) return false;
+    const citRaw = citScoop(p);
+    const cit = citRaw === null ? null : Number((citRaw / 1000).toFixed(2));
+    const caf = perScoop(p, p.caffeine_mg);
+    const ba = perScoop(p, p.beta_alanine_g);
+    if (v("cit") !== "any" && cit !== Number(v("cit"))) return false;
     if (v("caf") !== "any" && caf !== Number(v("caf"))) return false;
-    if (v("ba") === "zero" && ba !== 0) return false;
-    if (v("ba") === "clinical" && !(ba !== null && ba >= 3.2)) return false;
+    if (v("ba") !== "any" && ba !== Number(v("ba"))) return false;
   } else if (cat === "protein") {
     const pro = perScoop(p, p.protein_g), am = aminoOf(p);
     if (v("pro") !== "any" && pro !== Number(v("pro"))) return false;
@@ -427,6 +428,26 @@ if (typeof document !== "undefined") {
     return [["any", "Any"]].concat(sorted.map((mg) => [String(mg), mg === 0 ? "Caffeine 0mg" : "Caffeine " + mg + "mg"]));
   }
 
+  function getDynamicCitOpts() {
+    const set = new Set();
+    products.filter((p) => isListed(p) && p.category === "pre").forEach((p) => {
+      const c = citScoop(p);
+      if (c !== null) set.add(Number((c / 1000).toFixed(2)));
+    });
+    const sorted = Array.from(set).sort((a, b) => a - b);
+    return [["any", "Any"]].concat(sorted.map((g) => [String(g), g + "g"]));
+  }
+
+  function getDynamicBaOpts() {
+    const set = new Set();
+    products.filter((p) => isListed(p) && p.category === "pre").forEach((p) => {
+      const b = perScoop(p, p.beta_alanine_g);
+      if (b !== null) set.add(b);
+    });
+    const sorted = Array.from(set).sort((a, b) => a - b);
+    return [["any", "Any"]].concat(sorted.map((g) => [String(g), g === 0 ? "0g" : g + "g"]));
+  }
+
   function getDynamicProOpts() {
     const set = new Set();
     products.filter((p) => isListed(p) && p.category === "protein").forEach((p) => {
@@ -464,6 +485,8 @@ if (typeof document !== "undefined") {
 
   function filterOptsFor(f) {
     if (f.dynamic === "caf") return getDynamicCafOpts();
+    if (f.dynamic === "cit") return getDynamicCitOpts();
+    if (f.dynamic === "ba") return getDynamicBaOpts();
     if (f.dynamic === "pro") return getDynamicProOpts();
     if (f.dynamic === "dose") return getDynamicCreatineOpts();
     if (f.dynamic === "amino") return getDynamicAminoOpts();
