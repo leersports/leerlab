@@ -157,7 +157,7 @@ button,select,input{font:inherit;color:inherit}
 <script>
 const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSS5ASqi_j1ByaeGrsCn0DXGVs2vUXU39NIEzJnA0kC8Sm1xP-kp1crZXs8uw71E9KKAnZ2eZI4prJ3/pub?gid=645674701&single=true&output=csv";
 const COACHING_URL = "https://leersports.com";
-const CHECKOUT_URL = "https://leersports.com";
+const CHECKOUT_URL = "https://buy.stripe.com/dRmfZif7P8OL8TQ3ZM6Na00";
 
 const LEGGINGS_PHOTOS = [
   { src: "./leggings-front.jpg", label: "Front fit" },
@@ -607,7 +607,8 @@ if (typeof document !== "undefined") {
       <div class="cta">
         <h2>LEERSPORTS Unique Design Compression Leggings &mdash; Project 01 (Size M &middot; 300 Units)</h2>
         <p>Original in-house design in Size M. Limited to 300 pairs with Free USPS Tracked Shipping included.</p>
-        <a class="btn" href="${esc(safeUrl(CHECKOUT_URL))}" target="_blank" rel="noopener noreferrer">CLAIM SIZE M PAIR &mdash; $30 &rarr;</a>
+        <p class="policy-note" style="margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--tx2)"><strong>Final Sale:</strong> All Project 01 leggings orders are final sale&mdash;no returns, exchanges, or refunds except for damaged or defective items upon arrival. Please check Size M and your shipping address before checkout.</p>
+        <a class="btn" href="${esc(safeUrl(CHECKOUT_URL))}" target="_blank" rel="noopener noreferrer">CLAIM SIZE M PAIR &mdash; $45 &rarr;</a>
         <div class="cta-shots" aria-label="Leggings photos">${shotsHtml}</div>
       </div>
       <div class="cta hot">
