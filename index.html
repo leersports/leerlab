@@ -102,13 +102,17 @@ button,select,input{font:inherit;color:inherit}
 .cta-stack{display:grid;gap:12px;margin-top:18px}
 .cta{padding:20px;border-radius:18px;border:1.5px solid var(--em);background:linear-gradient(180deg,rgba(16,185,129,.12),#0c0c0f)}
 .cta.hot{border-color:var(--red);background:linear-gradient(180deg,rgba(239,68,68,.16),#0c0c0f)}
-.cta h2{margin:0;font-size:20px;line-height:1.25;font-weight:800}
-.cta p{margin:9px 0 0;font-size:14.5px;color:#d4d4d8}
-.cta .btn{display:flex;align-items:center;justify-content:center;height:52px;margin-top:15px;border-radius:12px;background:var(--em);color:#04130d;font-size:14.5px;font-weight:800;letter-spacing:.03em;text-decoration:none}
-.cta-shots{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px}
-.cta-shot{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;width:68px;padding:0;border:0;background:transparent;cursor:pointer;text-align:center}
-.cta-shot img{display:block;width:68px;height:68px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);background:var(--panel2)}
-.cta-shot span{font-size:10.5px;line-height:1.2;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cta h2{margin:0;font-size:19px;line-height:1.32;font-weight:800;letter-spacing:-.01em}
+.cta .cta-lead{margin:8px 0 0;font-size:14px;line-height:1.5;color:#e4e4e7}
+.cta .cta-policy{margin:10px 0 0;padding:9px 12px;border-left:2px solid var(--line2);border-radius:6px;background:rgba(24,24,27,.68);font-size:12px;line-height:1.5;color:var(--tx2)}
+.cta .cta-policy strong{color:var(--tx)}
+.cta .btn{display:flex;align-items:center;justify-content:center;height:50px;margin-top:14px;border-radius:12px;background:var(--em);color:#04130d;font-size:14px;font-weight:800;letter-spacing:.03em;text-decoration:none}
+.cta-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:479px){.cta-shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cta-shot{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0;border:0;background:transparent;cursor:pointer;text-align:center}
+.cta-shot img{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:10px;border:1px solid var(--line2);background:var(--panel2)}
+.cta-shot span{font-size:11.5px;line-height:1.3;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cta.hot p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#d4d4d8}
 .cta.hot .btn{background:var(--red);color:#fff}
 
 .foot{margin-top:28px;padding:26px 0 34px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.65;color:var(--tx3)}
@@ -601,13 +605,13 @@ if (typeof document !== "undefined") {
   function renderCta() {
     const shots = leggingsGallery();
     const shotsHtml = shots.map((s, idx) =>
-      `<button type="button" class="cta-shot" data-leggings-zoom="${idx}" aria-label="Enlarge ${esc(s.label)} photo"><img src="${esc(s.src)}" data-fb="${esc(s.fb)}" alt="" width="68" height="68" loading="lazy" decoding="async"><span>${esc(s.label)}</span></button>`
+      `<button type="button" class="cta-shot" data-leggings-zoom="${idx}" aria-label="Enlarge ${esc(s.label)} photo"><img src="${esc(s.src)}" data-fb="${esc(s.fb)}" alt="" width="120" height="120" loading="lazy" decoding="async"><span>${esc(s.label)}</span></button>`
     ).join("");
     $("cta").innerHTML = `
       <div class="cta">
         <h2>LEERSPORTS Unique Design Compression Leggings &mdash; Project 01 (Size M &middot; 300 Units)</h2>
-        <p>Original in-house design in Size M. Limited to 300 pairs with Free USPS Tracked Shipping included.</p>
-        <p class="policy-note" style="margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--tx2)"><strong>Final Sale:</strong> All Project 01 leggings orders are final sale&mdash;no returns, exchanges, or refunds except for damaged or defective items upon arrival. Please check Size M and your shipping address before checkout.</p>
+        <p class="cta-lead">Original in-house design in Size M. Limited to 300 pairs with Free USPS Tracked Shipping included.</p>
+        <p class="cta-policy"><strong>Final Sale:</strong> All Project 01 leggings orders are final sale&mdash;no returns, exchanges, or refunds except for damaged or defective items upon arrival. Please check Size M and your shipping address before checkout.</p>
         <a class="btn" href="${esc(safeUrl(CHECKOUT_URL))}" target="_blank" rel="noopener noreferrer">CLAIM SIZE M PAIR &mdash; $45 &rarr;</a>
         <div class="cta-shots" aria-label="Leggings photos">${shotsHtml}</div>
       </div>
