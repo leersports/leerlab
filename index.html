@@ -169,10 +169,10 @@ const LEGGINGS_PHOTOS = [
   { src: "./leggings-back.png", label: "Back / squat-proof" },
   { src: "./leggings-side.png", label: "Side fit" },
   { src: "./leggings-detail.jpg", label: "Product detail" },
-  { src: "./leggings-5.png", label: "Stretch & flexibility" },
-  { src: "./leggings-6.jpg", label: "Waistband detail" },
-  { src: "./leggings-7.png", label: "Fabric close-up" },
-  { src: "./leggings-8.jpg", label: "Hem & stitch" }
+  { src: "./leggings-5.jpg", label: "Product detail 2" },
+  { src: "./leggings-6.jpg", label: "Mirror front fit" },
+  { src: "./leggings-7.jpg", label: "Full-body front fit" },
+  { src: "./leggings-8.jpg", label: "Full-body back fit" }
 ];
 
 const FEATURED_PARTNER = { enabled: false, tag: "PARTNER", text: "", url: "#affiliate-link" };
@@ -612,7 +612,7 @@ if (typeof document !== "undefined") {
   function renderCta() {
     const shots = leggingsGallery();
     const shotsHtml = shots.map((s, idx) =>
-      `<button type="button" class="cta-shot" data-leggings-zoom="${idx}" aria-label="Enlarge ${esc(s.label)} photo"><img src="${esc(s.src)}" data-alt="${esc(s.altExt || "")}" data-fb="${esc(s.fb)}" alt="" width="120" height="120" loading="lazy" decoding="async"><span>${esc(s.label)}</span></button>`
+      `<button type="button" class="cta-shot" data-leggings-zoom="${idx}" aria-label="Enlarge photo ${idx + 1}"><img src="${esc(s.src)}" data-alt="${esc(s.altExt || "")}" data-fb="${esc(s.fb)}" alt="" width="120" height="120" loading="lazy" decoding="async"></button>`
     ).join("");
     $("cta").innerHTML = `
       <div class="cta">
