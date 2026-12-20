@@ -108,6 +108,7 @@ button,select,input{font:inherit;color:inherit}
 .cta .cta-policy strong{color:var(--tx)}
 .cta .btn{display:flex;align-items:center;justify-content:center;height:50px;margin-top:14px;border-radius:12px;background:var(--em);color:#04130d;font-size:14px;font-weight:800;letter-spacing:.03em;text-decoration:none}
 .cta-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:639px){.cta-shots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:479px){.cta-shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cta-shot{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0;border:0;background:transparent;cursor:pointer;text-align:center}
 .cta-shot img{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:10px;border:1px solid var(--line2);background:var(--panel2)}
@@ -167,7 +168,11 @@ const LEGGINGS_PHOTOS = [
   { src: "./leggings-front.png", label: "Front fit" },
   { src: "./leggings-back.png", label: "Back / squat-proof" },
   { src: "./leggings-side.png", label: "Side fit" },
-  { src: "./leggings-detail.jpg", label: "Product detail" }
+  { src: "./leggings-detail.jpg", label: "Product detail" },
+  { src: "./leggings-5.png", label: "Stretch & flexibility" },
+  { src: "./leggings-6.jpg", label: "Waistband detail" },
+  { src: "./leggings-7.png", label: "Fabric close-up" },
+  { src: "./leggings-8.jpg", label: "Hem & stitch" }
 ];
 
 const FEATURED_PARTNER = { enabled: false, tag: "PARTNER", text: "", url: "#affiliate-link" };
@@ -569,7 +574,7 @@ if (typeof document !== "undefined") {
   }
 
   function leggingsSvg(idx) {
-    const labels = ["FRONT", "BACK", "SIDE", "FIT"];
+    const labels = ["FRONT", "BACK", "SIDE", "STRETCH", "WAIST", "DETAIL", "PHOTO 7", "PHOTO 8"];
     const tag = labels[idx % labels.length];
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="12" fill="#18181b"/>' +
       '<path d="M27 16h26l4 48H43l-3-26-3 26H23z" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>' +
@@ -584,8 +589,10 @@ if (typeof document !== "undefined") {
       return [0, 1, 2].map((i) => ({ src: leggingsSvg(i), fb: leggingsSvg(i), label: ["Front", "Back", "Side"][i] }));
     }
     return list.map((x, i) => {
+      const src = String(x.src).trim();
+      const altExt = /\.png$/i.test(src) ? src.replace(/\.png$/i, ".jpg") : (/\.jpe?g$/i.test(src) ? src.replace(/\.jpe?g$/i, ".png") : "");
       const fb = leggingsSvg(i);
-      return { src: String(x.src).trim(), fb, label: x.label || ("Photo " + (i + 1)) };
+      return { src, altExt, fb, label: x.label || ("Photo " + (i + 1)) };
     });
   }
 
@@ -605,7 +612,7 @@ if (typeof document !== "undefined") {
   function renderCta() {
     const shots = leggingsGallery();
     const shotsHtml = shots.map((s, idx) =>
-      `<button type="button" class="cta-shot" data-leggings-zoom="${idx}" aria-label="Enlarge ${esc(s.label)} photo"><img src="${esc(s.src)}" data-fb="${esc(s.fb)}" alt="" width="120" height="120" loading="lazy" decoding="async"><span>${esc(s.label)}</span></button>`
+      `<button type="button" class="cta-shot" data-leggings-zoom="${idx}" aria-label="Enlarge ${esc(s.label)} photo"><img src="${esc(s.src)}" data-alt="${esc(s.altExt || "")}" data-fb="${esc(s.fb)}" alt="" width="120" height="120" loading="lazy" decoding="async"><span>${esc(s.label)}</span></button>`
     ).join("");
     $("cta").innerHTML = `
       <div class="cta">
@@ -666,9 +673,28 @@ if (typeof document !== "undefined") {
     if (btn) openLeggingsLb(Number(btn.dataset.leggingsZoom), btn);
   });
   $("cta").addEventListener("error", (e) => {
-    const t = e.target; if (t && t.tagName === "IMG" && t.dataset.fb && t.src !== t.dataset.fb) t.src = t.dataset.fb;
+    const t = e.target;
+    if (!t || t.tagName !== "IMG") return;
+    if (t.dataset.alt && t.src !== t.dataset.alt && !t.dataset.triedAlt) {
+      t.dataset.triedAlt = "1";
+      t.src = t.dataset.alt;
+      return;
+    }
+    if (t.dataset.fb && t.src !== t.dataset.fb) t.src = t.dataset.fb;
   }, true);
-  const lbFallback = (e) => { const t = e.target; if (t && t.tagName === "IMG") { const fb = t.dataset.fb || (lb.items[lb.i] && lb.items[lb.i].fb); if (fb && t.src !== fb) t.src = fb; } };
+  const lbFallback = (e) => {
+    const t = e.target;
+    if (!t || t.tagName !== "IMG") return;
+    const cur = lb.items[lb.i];
+    const alt = t.dataset.alt || (cur && cur.altExt);
+    if (alt && t.src !== alt && !t.dataset.triedAlt) {
+      t.dataset.triedAlt = "1";
+      t.src = alt;
+      return;
+    }
+    const fb = t.dataset.fb || (cur && cur.fb);
+    if (fb && t.src !== fb) t.src = fb;
+  };
   $("lbImg").addEventListener("error", lbFallback);
   $("lbThumbs").addEventListener("error", lbFallback, true);
   document.addEventListener("keydown", (e) => {
